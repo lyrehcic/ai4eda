@@ -1,12 +1,7 @@
 # L1 Demo：JSON + Console 完整演示指南
 
 ## 1. Demo 的目标与呈现形式
-
-本项目的 L1 demo 不需要可视化界面。对于导师或研究汇报，最重要的是展示一条**可审计的因果链**：fault seed 从哪里来，agent 看到了什么，提出了什么假设，当前允许哪些原子动作，哪些 preview 被拒绝，哪些动作被接受，state 如何推进，以及最终真实 worst setup slack 是否恢复。
-
-因此正式呈现采用 **console 输出 + JSON artifact**。Console 负责现场叙事和快速判断；JSON 负责事后复核。不要只截图终端，也不要只展示最后一个 WNS 数值。
-
-> 一句话演示结论：DeepSeek 从一个 oracle-verified、包含两个 buffer faults 的 JPEG/ASAP7 seed 出发，在不调用自动 timing repair 的情况下，通过两次经过 preview/commit gate 的 `remove_buffer` 原子动作，将真实 worst setup slack 从 **−20.060 ps** 恢复到 clean reference 的 **+6.632 ps**。
+DeepSeek 从一个 oracle-verified、包含两个 buffer faults 的 JPEG/ASAP7 seed 出发，在不调用自动 timing repair 的情况下，通过两次经过 preview/commit gate 的 `remove_buffer` 原子动作，将真实 worst setup slack 从 **−20.060 ps** 恢复到 clean reference 的 **+6.632 ps**。
 
 ## 2. 仓库根目录如何理解
 
@@ -45,17 +40,13 @@ cd /mnt/d/OpenROAD/llm-eco-agent
 export ECO_CASE_CONFIG=configs/jpeg-l1-buffer-seed-01-private.json
 ```
 
-如果要现场演示一个**新的 episode**，使用新的 episode ID；不要覆盖已经成功的 `l1-smoke-02`：
-
 ```bash
 bash scripts/run_l1_smoke.sh l1-smoke-04 --max-rounds 20
 ```
 
 这个入口内部调用 active DeepSeek controller。它从 seed 复制出 `state_000.odb`，按 case 预算运行 observation/thought/tool loop，所有 action 都先 preview，只有满足物理合法性、native action 数量和 QoR gate 才会 commit。
 
-注意：目前 `l1-smoke-03` 是一个已保留的失败诊断 episode，原因是 clean-src 重构后的 tool-mask 兼容错误；它不是正式结果，不要拿它替代 `l1-smoke-02`，也不要删除它，直到兼容问题被修复并记录。
-
-## 5. Console 输出应该怎样讲
+## 5. Console 输出
 
 运行结束时，console JSON 最重要的字段如下：
 
@@ -101,7 +92,7 @@ cat "$EP/llm_agent_trajectory/events.jsonl"
 cat "$EP/llm_agent_trajectory/learning_writeback.json"
 ```
 
-在汇报中可以挑三类事件讲解：一次模型提出 resize 假设但 preview 退化的事件，说明 controller 会拒绝坏动作；两次 `accepted_remove_buffer_commit`，说明动作经过 gate 后才改变 state；最后一次 terminal event，说明 budget 尚未耗尽且 timing 已经恢复。
+一次模型提出 resize 假设但 preview 退化的事件，说明 controller 会拒绝坏动作；两次 `accepted_remove_buffer_commit`，说明动作经过 gate 后才改变 state；最后一次 terminal event，说明 budget 尚未耗尽且 timing 已经恢复。
 
 ## 7. 精确 WNS 怎样测量
 
@@ -135,7 +126,6 @@ bash scripts/learn_and_audit_l1.sh l1-smoke-02
 
 ## 9. 一次完整 demo 的现场顺序
 
-现场只需要展示下面四个区段，不需要可视化：
 
 ```bash
 cd /mnt/d/OpenROAD/llm-eco-agent
@@ -155,24 +145,3 @@ bash scripts/measure_l1_exact_wns.sh l1-smoke-demo
 bash scripts/learn_and_audit_l1.sh l1-smoke-demo
 ```
 
-汇报时可以这样讲：首先，seed 是一个已由 oracle 证明可修复且每个 fault 必要的 violation；其次，模型只能使用显式 observation、preview 和 commit，不允许自动 repair；再次，失败 preview 会被拒绝并保留在 trajectory 中，成功 preview 才会推进 state；最后，exact WNS 从负值恢复到 clean reference，并且所有过程可以由 JSONL 重新审计。
-
-## 10. 哪些文件不要删
-
-`runs/episodes/l1-smoke-02/`、`runs/exact-setup-slack-*`、`cases/jpeg-l1-buffer-seed-01/private/fault_seed.odb` 和最新的 `backups/pre-clean-src-*` 目前都应保留。`l1-smoke-03` 也先保留，因为它是 tool-mask 兼容失败的诊断证据。
-
-在 L1 新 smoke 成功、tool-mask 问题修复并且新的 clean tree 已经备份后，才可以删除旧的、被最新备份完整替代的 backup。Python cache 则可以安全清理：
-
-```bash
-bash scripts/clean_safe_caches.sh
-```
-
-## 11. Demo 的单一结果文件
-
-汇报级结论应放在：
-
-```text
-docs/results/L1_SMOKE_02_RESULTS.md
-```
-
-过程证据仍从 `runs/episodes/l1-smoke-02/` 读取。这样汇报文档不会被大量 raw log 淹没，同时任何结论都能沿着 JSONL、ODB SHA-256 和 exact WNS report 回溯。
