@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "operation": "private_oracle_l1_direct_resize_truth_diagnostic",
+  "agent_visibility": "hidden",
+  "reference_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "execution": {
+    "returncode": 1,
+    "master_before_matches_reference": false,
+    "replace_cell_completed": false,
+    "master_after_matches_weak": false,
+    "placement_legal": false,
+    "restore_completed": false,
+    "master_after_matches_reference": false,
+    "restore_placement_legal": false
+  },
+  "timing_delta_ps": {
+    "global_wns": null,
+    "through_path_slack": null,
+    "restore_global_wns_vs_base": null,
+    "restore_through_slack_vs_base": null
+  },
+  "through_path_reports_parsed": {
+    "base": false,
+    "weak": false,
+    "restored": false
+  },
+  "disclosure": "No instance, master, pin, endpoint, raw timing report or private artifact is emitted."
+}

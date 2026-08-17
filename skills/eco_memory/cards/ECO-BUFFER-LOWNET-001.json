@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "skill_id": "ECO-BUFFER-LOWNET-001",
+  "title": "Deprioritize branch buffer insertion when local cell delay dominates immediate net delay",
+  "status": "verified",
+  "scope": {
+    "case_id": "jpeg-local-derate-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7",
+    "state_features": {
+      "analysis_stage": "post_route",
+      "target_cell_arc_delay_ps": "approximately 35.7",
+      "immediate_next_net_delay_ps": "approximately 2.7",
+      "output_net_load_count": 3,
+      "output_net_total_capacitance_fF": "approximately 5.5"
+    }
+  },
+  "trigger_features": {
+    "cell_arc_to_next_net_ratio": "> 10",
+    "net_fanout_class": "small/moderate",
+    "candidate_action": "branch-specific insert_buffer"
+  },
+  "hypotheses": [
+    "For this cone class, adding a buffer can add a cell stage larger than the wire delay it aims to improve.",
+    "Buffer insertion should be a low-priority negative-control preview, not the default first action."
+  ],
+  "recommended_tool_calls": [
+    "inspect_local_cone_dynamic.py --instance <driver_or_target> --state <current_state>",
+    "inspect_candidates_dynamic.py --instance <related_instance> --state <current_state>",
+    "preview_action.py --state <same_state> --action <branch_specific_buffer_json>"
+  ],
+  "recommended_action_policy": [
+    "Prioritize diagnosis of equivalent resizing and neighboring arcs before a buffer when the trigger features hold.",
+    "If testing a buffer, use one explicit load-pin branch, a single buffer type and a stated location.",
+    "Use placement-RC baseline/candidate delta only for topology-changing buffer preview and never commit on a regressing result."
+  ],
+  "forbidden_overgeneralizations": [
+    "Do not conclude that buffer insertion is generally harmful.",
+    "Do not use this skill for high-RC/high-fanout nets without fresh local-cone measurement.",
+    "Do not compare a buffer candidate directly to routed-SPEF baseline after new/split nets are created."
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-BUF-001",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-buffer-20260814-112059/preview.json",
+      "state_sha256": null,
+      "outcome": {
+        "action": "insert BUFx2_ASAP7_75t_R on n26473 branch to u29730/C at [10,30]",
+        "physical_legal": true,
+        "placement_estimate_delta_wns_ps": -14.77,
+        "placement_estimate_delta_tns_ps": -27.26
+      },
+      "claim_relation": "supports"
+    }
+  ],
+  "counterexamples": [],
+  "confidence": 0.78,
+  "version": 1,
+  "provenance": {
+    "created_by": "mixed",
+    "created_at": "2026-08-14",
+    "update_policy": "Only a successfully parsed OpenROAD preview/commit artifact may be attached as experimental evidence."
+  }
+}

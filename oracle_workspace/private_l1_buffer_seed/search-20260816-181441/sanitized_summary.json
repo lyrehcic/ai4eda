@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "operation": "private_oracle_l1_persistent_buffer_seed_search",
+  "agent_visibility": "hidden",
+  "reference_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "templates_discovered": 2,
+  "scenarios_evaluated": 1,
+  "oracle_verified_l1_case": false,
+  "verified_case": null,
+  "disclosure": "No target instance, net, load pin, placement, inserted buffer identity, action order or raw oracle log is emitted."
+}

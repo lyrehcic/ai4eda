@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "knowledge_id": "KNOW-HARNESS-OPENROAD-001",
+  "title": "Harnessed ECO exploration: compressed history, snapshots and explicit primitive actions",
+  "status": "reference_only",
+  "source": {
+    "title": "AgenticPD: A Stage-Aware Agentic Framework for Physical Design QoR Optimization; OpenROAD Gate Resizer documentation",
+    "url": "https://arxiv.org/html/2607.04758v1 ; https://openroad.readthedocs.io/en/latest/main/src/rsz/README.html",
+    "source_type": "official_documentation",
+    "retrieved_at": "2026-08-14"
+  },
+  "claims": [
+    {
+      "claim": "Agentic optimization requires a harness that provides structured observation, compressed history and checkpoint reuse rather than raw, ever-growing logs.",
+      "source_support": "AgenticPD describes an observation tool that produces a compressed search state profile and checkpoint-based branching.",
+      "local_translation": "Episode context should contain current-state SHA, QoR, top arcs, bounded cone facts, retrieved skills, attempted-action fingerprints and budgets; immutable ODB snapshots permit undo/branching.",
+      "required_local_test": "Verify that a proposed preview action is tied to current state SHA and that a negative preview is excluded on repeat proposal within the same state.",
+      "forbidden_inference": "Do not claim full multi-stage AgenticPD behavior; this project is a single post-route ECO stage."
+    },
+    {
+      "claim": "Equivalent-cell and usable-buffer discovery must use the current library/ODB; topology-changing buffer evaluation needs explicit fidelity handling.",
+      "source_support": "OpenROAD documents report_equiv_cells, report_buffers -filtered and placement-based parasitic estimation; it also documents that repair_design/repair_timing perform multi-action automatic optimization.",
+      "local_translation": "Use only current-ODB equivalent cells and filtered buffers for action masks. For buffer insertion, compare placement-RC baseline/candidate and label non-signoff fidelity. Never call repair_design or repair_timing.",
+      "required_local_test": "Run one explicit preview action with check_placement and recorded QoR; verify prohibited commands do not appear in generated Tcl.",
+      "forbidden_inference": "Do not treat placement-RC buffer preview as routed signoff or use automatic repair as an oracle."
+    }
+  ],
+  "translation_policy": "A reference-only claim may create a provisional hypothesis or propose a permitted tool call. It may not create a verified skill, bypass an action mask, commit an ODB state, or override a negative preview.",
+  "provenance": {"created_by": "agent", "evidence_status": "external reference only"}
+}

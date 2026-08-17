@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "operation": "private_oracle_two_step_pair_search",
+  "agent_visibility": "hidden",
+  "base_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "candidate_actions_found": 12,
+  "topology_pairs_formed": 4,
+  "pairs_examined": 4,
+  "base_preflight": {
+    "attempted": 32,
+    "negative": 17,
+    "nonnegative": 15,
+    "unparsed": 0,
+    "min_wns_ps": -7.29,
+    "max_wns_ps": 0.0
+  },
+  "pair_factor_scenarios_evaluated": 17,
+  "failure_modes": {
+    "single_step_already_closes": 0,
+    "sequence_improves_but_does_not_close": 0,
+    "sequence_nonimproving_or_regresses": 17,
+    "invalid_or_unparsed_evaluation": 0,
+    "other_hard_gate_failure": 0
+  },
+  "oracle_verified_two_step_case": false,
+  "summary": "No qualifying two-step resize case was found in the declared private seed/pair/factor search.",
+  "disclosure": "No target instance, candidate cell, derate factor, action order, raw logs or oracle artifacts are emitted."
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "commit:runs/preview-action-20260816-223259/preview.json",
+    "hypothesis": "Removing the visible downstream buffer oracle_l1_buf_220959 (on net n26466 driven by u29722/Y) improves WNS by 18.17 ps because it reduces load on the MAJx2 output, and the buffer was an unnecessary inserted delay element on the critical path.",
+    "evidence": [
+      "Same-state preview of remove_buffer on oracle_l1_buf_220959 from current state sha256 b989044b gave delta_wns_ps +18.17 and delta_tns_ps +18.17, physical_legal true",
+      "Current global WNS is -6.74 ps; a +18.17 ps improvement would make WNS positive",
+      "Buffer oracle_l1_buf_220959 is immediate downstream of u29722/Y (MAJx2) on net n26466 which is on the critical path",
+      "Net n26466 has load capacitance 2.548-3.191 fF with 3 loads; removing the buffer reduces the load count",
+      "Verified skill ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001 (confidence 0.86) supports previewing visible downstream buffer removals before resizing"
+    ],
+    "expected_information_gain": "A successful commit establishes the first positive QoR action and may eliminate the violation entirely (WNS becomes positive), reducing the search space to non-critical path refinements. If the commit fails at the immutable snapshot gate, it refutes only this specific buffer-removal hypothesis and directs attention to the MAJx3 resize option instead.",
+    "why_not_other_options": "preview:0 is redundant because remove_buffer was already previewed with positive response; the commit is the natural next step rather than re-previewing. preview:1 (resize u29722 to MAJx3) has not been previewed yet and enlarging a MAJx2 on a high-load net is speculative, while the buffer removal has proven positive evidence. measure_ppa would provide audit information but does not exploit the known 18.17 ps improvement; stop is not allowed by the controller.",
+    "confidence": 0.87
+  },
+  "usage": {
+    "prompt_tokens": 14196,
+    "completion_tokens": 492,
+    "total_tokens": 14688,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 13812
+  },
+  "context": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/contexts/round-012.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-223327/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

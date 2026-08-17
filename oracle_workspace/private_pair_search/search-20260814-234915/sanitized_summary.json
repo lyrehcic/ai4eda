@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "operation": "private_oracle_candidate_coverage_preflight",
+  "agent_visibility": "hidden",
+  "base_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "candidate_catalog_preflight": {
+    "action_bearing_nodes": 12,
+    "total_legal_resize_candidates": 12,
+    "candidates_per_node_min": 1,
+    "candidates_per_node_max": 1,
+    "connected_pair_nodes": 4,
+    "connected_pair_candidate_combinations": 4,
+    "disclosure": "Aggregate counts only; node identities and candidate cells remain private."
+  },
+  "sta_evaluations_run": 0,
+  "disclosure": "No target instance, candidate cell, derate factor, action order, or raw oracle artifact is emitted."
+}

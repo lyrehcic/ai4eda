@@ -1,0 +1,10 @@
+{
+  "step": 4,
+  "observations_used": 11,
+  "previews_used": 4,
+  "commits_used": 0,
+  "contexts": {
+    "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf": "runs/episodes/auto-frontier-01/trajectory/frontiers/state-000-68d0be28d417.json"
+  },
+  "parent_focus": {}
+}

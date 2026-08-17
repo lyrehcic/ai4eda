@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "observe_system",
+    "hypothesis": "Current WNS/TNS and visible critical-path clusters can identify the highest-impact region before any local ECO action.",
+    "evidence": [
+      "Initial state is an immutable fault-seeded copy with no prior observations, previews, or commits.",
+      "Visible evidence is empty: no cones, catalogs, or positive previews are available yet.",
+      "Only two mask operations are offered: observe_system and measure_ppa.",
+      "stop_allowed is false, so stopping is not permitted."
+    ],
+    "expected_information_gain": "Observing the system will provide WNS/TNS, critical paths, and a shared cluster hypothesis, allowing the next action to target the most timing-critical region rather than blind measurement.",
+    "why_not_other_options": "measure_ppa would give area/utilization/power but lacks critical-path detail needed to locate the timing fault; observe_system directly yields both timing metrics and path clusters, more informative for this ECO audit.",
+    "confidence": 0.8
+  },
+  "usage": {
+    "prompt_tokens": 889,
+    "completion_tokens": 226,
+    "total_tokens": 1115,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 633
+  },
+  "context": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/contexts/round-001.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-222825/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

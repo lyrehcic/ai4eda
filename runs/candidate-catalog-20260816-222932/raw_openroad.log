@@ -1,0 +1,114 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+OpenROAD 26Q3-1218-g2f16f35c52 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9184, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9217, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9250, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9283, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9316, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9349, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 9382, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 10518, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 10551, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 10584, timing group from output port.
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz
+[WARNING STA-1140] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 34, library asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407 already exists.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9184, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9217, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9250, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9283, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9316, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9349, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 9382, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 10518, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 10551, timing group from output port.
+[WARNING STA-1212] /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407.lib.gz line 10584, timing group from output port.
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_DFFHQNV4X_RVT_FF_nldm_FAKE.lib
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_DFFHQNH2V2X_RVT_FF_nldm_FAKE.lib
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_DFFHQNV2X_RVT_FF_nldm_FAKE.lib
+[WARNING ORD-2056] The following 9 liberty cell(s) do not have LEF masters and will be marked as dont-use:
+  DFFHQNV4Xx1_ASAP7_75t_R
+  DFFHQNV4Xx2_ASAP7_75t_R
+  DFFHQNV4Xx3_ASAP7_75t_R
+  DFFHQNH2V2Xx1_ASAP7_75t_R
+  DFFHQNH2V2Xx2_ASAP7_75t_R
+  DFFHQNH2V2Xx3_ASAP7_75t_R
+  DFFHQNV2Xx1_ASAP7_75t_R
+  DFFHQNV2Xx2_ASAP7_75t_R
+  DFFHQNV2Xx3_ASAP7_75t_R
+AGENT_META|instance|u29722
+AGENT_META|master_full|asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407/MAJx2_ASAP7_75t_R
+AGENT_EQUIV_BEGIN
+The following 2 cells are equivalent to MAJx2_ASAP7_75t_R:
+=============================================================================
+          Cell                              Area   Area Leakage  Leakage  VT
+                                           (um^2)  Ratio  (W)     Ratio  Type
+=============================================================================
+MAJx2_ASAP7_75t_R                           0.131  1.00 1.32e-10  1.00   R
+MAJx3_ASAP7_75t_R                           0.146  1.11 1.66e-10  1.25   R
+-----------------------------------------------------------------------------
+AGENT_EQUIV_END
+AGENT_FILTERED_BUFFERS_BEGIN
+********************************************************************************
+Buffer Report:
+There are 16 buffers that are not marked as dont-use, multi-voltage
+special cells or clock buffers
+
+There are 1 VT types:
+VT type[index]: # buffers, ave leakage
+  R      [1]: 16, 1.4e-10
+
+There are 0 cell footprint types:
+
+There are 1 cell site types:
+  asap7sc7p5t [H=270]: 16 [100.00%]
+--------------------------------------------------------------------------------
+Cell                                        Drive Drive    Leak   Site Cell   VT
+                                            Res   Res*Cin          Ht Footpt Type
+--------------------------------------------------------------------------------
+BUFx24_ASAP7_75t_R                          444.1 1.2e-12 4.6e-10 270 N/A     R
+BUFx16f_ASAP7_75t_R                         512.9 1.3e-12 3.3e-10 270 N/A     R
+BUFx12_ASAP7_75t_R                          610.6 8.2e-13 2.3e-10 270 N/A     R
+BUFx12f_ASAP7_75t_R                         615.8 1.6e-12 2.6e-10 270 N/A     R
+BUFx10_ASAP7_75t_R                          698.0 9.3e-13 2.0e-10 270 N/A     R
+BUFx8_ASAP7_75t_R                           841.6 7.9e-13 1.5e-10 270 N/A     R
+BUFx6f_ASAP7_75t_R                         1062.4 1.4e-12 1.3e-10 270 N/A     R
+BUFx5_ASAP7_75t_R                          1264.3 8.8e-13 9.8e-11 270 N/A     R
+BUFx4f_ASAP7_75t_R                         1541.3 1.7e-12 8.7e-11 270 N/A     R
+BUFx4_ASAP7_75t_R                          1557.7 9.1e-13 7.6e-11 270 N/A     R
+BUFx3_ASAP7_75t_R                          2042.7 1.4e-12 6.5e-11 270 N/A     R
+BUFx2_ASAP7_75t_R                          3015.3 1.7e-12 4.3e-11 270 N/A     R
+HB1xp67_ASAP7_75t_R                        8918.3 3.0e-12 1.6e-11 270 N/A     R
+HB2xp67_ASAP7_75t_R                        8947.1 4.6e-12 1.4e-11 270 N/A     R
+HB3xp67_ASAP7_75t_R                        8983.2 5.9e-12 1.4e-11 270 N/A     R
+HB4xp67_ASAP7_75t_R                        9049.0 7.3e-12 1.4e-11 270 N/A     R
+
+Filtered Buffer Report:
+There are 10 buffers after filtering based on threshold voltage,
+cell footprint, drive strength and cell site
+--------------------------------------------------------------------------------
+Cell                                        Drive Drive    Leak   Site Cell   VT
+                                            Res   Res*Cin          Ht Footpt Type
+--------------------------------------------------------------------------------
+BUFx12_ASAP7_75t_R                          610.6 8.2e-13 2.3e-10 270 N/A     R
+BUFx24_ASAP7_75t_R                          444.1 1.2e-12 4.6e-10 270 N/A     R
+BUFx8_ASAP7_75t_R                           841.6 7.9e-13 1.5e-10 270 N/A     R
+BUFx10_ASAP7_75t_R                          698.0 9.3e-13 2.0e-10 270 N/A     R
+BUFx5_ASAP7_75t_R                          1264.3 8.8e-13 9.8e-11 270 N/A     R
+BUFx4_ASAP7_75t_R                          1557.7 9.1e-13 7.6e-11 270 N/A     R
+BUFx3_ASAP7_75t_R                          2042.7 1.4e-12 6.5e-11 270 N/A     R
+BUFx2_ASAP7_75t_R                          3015.3 1.7e-12 4.3e-11 270 N/A     R
+HB2xp67_ASAP7_75t_R                        8947.1 4.6e-12 1.4e-11 270 N/A     R
+HB3xp67_ASAP7_75t_R                        8983.2 5.9e-12 1.4e-11 270 N/A     R
+
+Hold Buffer Report:
+HB4xp67_ASAP7_75t_R is the buffer chosen for hold fixing
+********************************************************************************
+AGENT_FILTERED_BUFFERS_END

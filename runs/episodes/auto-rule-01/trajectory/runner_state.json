@@ -1,0 +1,10 @@
+{
+  "observations_used": 20,
+  "previews_used": 4,
+  "commits_used": 1,
+  "step": 4,
+  "inventories": {
+    "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf": "runs/episodes/auto-rule-01/trajectory/inventories/state-000-68d0be28d417.json",
+    "80eade24e1c7427e93d1d2b0ee4781c4ece25d06a2f6d4049c7a4ebd83af078e": "runs/episodes/auto-rule-01/trajectory/inventories/state-001-80eade24e1c7.json"
+  }
+}

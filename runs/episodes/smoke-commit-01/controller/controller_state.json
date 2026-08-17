@@ -1,0 +1,26 @@
+{
+  "observation_calls": 12,
+  "proposals": 2,
+  "history": [
+    {
+      "timestamp": "20260814-135202",
+      "context": "runs/episodes/smoke-commit-01/controller/contexts/propose-20260814-135202.json",
+      "status": "proposal_ready",
+      "proposal": {
+        "type": "resize_cell",
+        "instance": "u29739",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      }
+    },
+    {
+      "timestamp": "20260814-140410",
+      "context": "runs/episodes/smoke-commit-01/controller/contexts/propose-20260814-140410.json",
+      "status": "proposal_ready",
+      "proposal": {
+        "type": "resize_cell",
+        "instance": "u29729",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      }
+    }
+  ]
+}

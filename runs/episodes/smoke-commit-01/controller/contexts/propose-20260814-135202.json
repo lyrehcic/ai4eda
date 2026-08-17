@@ -1,0 +1,434 @@
+{
+  "episode_id": "smoke-commit-01",
+  "operation": "propose",
+  "status": "proposal_ready",
+  "current_state": {
+    "index": 0,
+    "path": "runs/episodes/smoke-commit-01/states/state_000.odb",
+    "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+    "origin": "immutable_reference_copy"
+  },
+  "budgets": {
+    "openroad_observation_calls_used": 5,
+    "openroad_observation_calls_max": 20,
+    "preview_actions_max": 12,
+    "committed_actions_max": 12
+  },
+  "global_observation": {
+    "qor": {
+      "wns_ps": -22.35,
+      "tns_ps": -25.22
+    },
+    "top_reg2reg_paths": [
+      {
+        "startpoint": "u29717/QN",
+        "endpoint": "u28963/D",
+        "slack_ps": -22.35,
+        "data_arrival_ps": 825.6,
+        "required_time_ps": 803.2
+      },
+      {
+        "startpoint": "u29717/QN",
+        "endpoint": "u28963/D",
+        "slack_ps": -22.35,
+        "data_arrival_ps": 825.6,
+        "required_time_ps": 803.2
+      },
+      {
+        "startpoint": "u29717/QN",
+        "endpoint": "u28963/D",
+        "slack_ps": -22.34,
+        "data_arrival_ps": 825.6,
+        "required_time_ps": 803.2
+      },
+      {
+        "startpoint": "u29717/QN",
+        "endpoint": "u28963/D",
+        "slack_ps": -21.48,
+        "data_arrival_ps": 824.7,
+        "required_time_ps": 803.2
+      },
+      {
+        "startpoint": "u29719/QN",
+        "endpoint": "u28963/D",
+        "slack_ps": -20.13,
+        "data_arrival_ps": 823.4,
+        "required_time_ps": 803.2
+      }
+    ],
+    "ranked_critical_cell_arcs": [
+      {
+        "instance": "u29736",
+        "cell": "MAJx2_ASAP7_75t_R",
+        "input_pin": "u29736/C",
+        "output_pin": "u29736/Y",
+        "input_net": "n26479",
+        "output_net": "n26480",
+        "cell_arc_delay_ps": 37.0,
+        "output_slew_ps": 13.47,
+        "output_load_capacitance_fF": 3.163,
+        "evidence_path_index": 0,
+        "evidence_path_slack_ps": -22.35
+      },
+      {
+        "instance": "u29739",
+        "cell": "MAJx2_ASAP7_75t_R",
+        "input_pin": "u29739/C",
+        "output_pin": "u29739/Y",
+        "input_net": "n26482",
+        "output_net": "n26483",
+        "cell_arc_delay_ps": 36.6,
+        "output_slew_ps": 20.3,
+        "output_load_capacitance_fF": 5.176,
+        "evidence_path_index": 0,
+        "evidence_path_slack_ps": -22.35
+      },
+      {
+        "instance": "u29729",
+        "cell": "MAJx2_ASAP7_75t_R",
+        "input_pin": "u29729/C",
+        "output_pin": "u29729/Y",
+        "input_net": "n26472",
+        "output_net": "n26473",
+        "cell_arc_delay_ps": 35.8,
+        "output_slew_ps": 21.05,
+        "output_load_capacitance_fF": 5.516,
+        "evidence_path_index": 3,
+        "evidence_path_slack_ps": -21.48
+      },
+      {
+        "instance": "u29732",
+        "cell": "MAJx2_ASAP7_75t_R",
+        "input_pin": "u29732/C",
+        "output_pin": "u29732/Y",
+        "input_net": "n26475",
+        "output_net": "n26476",
+        "cell_arc_delay_ps": 35.6,
+        "output_slew_ps": 21.65,
+        "output_load_capacitance_fF": 5.656,
+        "evidence_path_index": 0,
+        "evidence_path_slack_ps": -22.35
+      },
+      {
+        "instance": "u29745",
+        "cell": "OA211x2_ASAP7_75t_R",
+        "input_pin": "u29745/B",
+        "output_pin": "u29745/Y",
+        "input_net": "n26485",
+        "output_net": "n26489",
+        "cell_arc_delay_ps": 29.2,
+        "output_slew_ps": 15.58,
+        "output_load_capacitance_fF": 3.14,
+        "evidence_path_index": 0,
+        "evidence_path_slack_ps": -22.35
+      },
+      {
+        "instance": "u29738",
+        "cell": "MAJx2_ASAP7_75t_R",
+        "input_pin": "u29738/C",
+        "output_pin": "u29738/Y",
+        "input_net": "n26481",
+        "output_net": "n26482",
+        "cell_arc_delay_ps": 28.6,
+        "output_slew_ps": 25.21,
+        "output_load_capacitance_fF": 7.062,
+        "evidence_path_index": 2,
+        "evidence_path_slack_ps": -22.34
+      }
+    ],
+    "artifact": "runs/observe-20260814-135109/raw_openroad.log"
+  },
+  "verified_skills": [
+    {
+      "skill_id": "ECO-BUFFER-LOWNET-001",
+      "title": "Deprioritize branch buffer insertion when local cell delay dominates immediate net delay",
+      "status": "verified",
+      "confidence": 0.78,
+      "scope": {
+        "case_id": "jpeg-local-derate-01",
+        "design": "jpeg_encoder",
+        "platform": "asap7",
+        "state_features": {
+          "analysis_stage": "post_route",
+          "target_cell_arc_delay_ps": "approximately 35.7",
+          "immediate_next_net_delay_ps": "approximately 2.7",
+          "output_net_load_count": 3,
+          "output_net_total_capacitance_fF": "approximately 5.5"
+        }
+      },
+      "trigger_features": {
+        "cell_arc_to_next_net_ratio": "> 10",
+        "net_fanout_class": "small/moderate",
+        "candidate_action": "branch-specific insert_buffer"
+      },
+      "hypotheses": [
+        "For this cone class, adding a buffer can add a cell stage larger than the wire delay it aims to improve.",
+        "Buffer insertion should be a low-priority negative-control preview, not the default first action."
+      ],
+      "recommended_tool_calls": [
+        "inspect_local_cone_dynamic.py --instance <driver_or_target> --state <current_state>",
+        "inspect_candidates_dynamic.py --instance <related_instance> --state <current_state>",
+        "preview_action.py --state <same_state> --action <branch_specific_buffer_json>"
+      ],
+      "recommended_action_policy": [
+        "Prioritize diagnosis of equivalent resizing and neighboring arcs before a buffer when the trigger features hold.",
+        "If testing a buffer, use one explicit load-pin branch, a single buffer type and a stated location.",
+        "Use placement-RC baseline/candidate delta only for topology-changing buffer preview and never commit on a regressing result."
+      ],
+      "forbidden_overgeneralizations": [
+        "Do not conclude that buffer insertion is generally harmful.",
+        "Do not use this skill for high-RC/high-fanout nets without fresh local-cone measurement.",
+        "Do not compare a buffer candidate directly to routed-SPEF baseline after new/split nets are created."
+      ],
+      "evidence_count": 1,
+      "counterexample_count": 0,
+      "version": 1
+    },
+    {
+      "skill_id": "ECO-CELL-ARC-001",
+      "title": "Large visible cell arc is a diagnostic priority, not an automatic upsizing decision",
+      "status": "verified",
+      "confidence": 0.72,
+      "scope": {
+        "case_id": "jpeg-local-derate-01",
+        "design": "jpeg_encoder",
+        "platform": "asap7",
+        "state_features": {
+          "clock_period_ps": 680,
+          "analysis_stage": "post_route",
+          "path_type": "reg2reg",
+          "candidate_arc_delay_ps_range": ">= 35",
+          "next_net_delay_ps_range": "approximately 2.6 to 2.7 for the observed u29729 cone"
+        }
+      },
+      "trigger_features": {
+        "global_observation": "A critical max path contains one or more combinational cell arcs ranked above nearby arcs by visible STA arrival difference.",
+        "local_cone": "Target cell arc is much larger than immediate next-net delay."
+      },
+      "hypotheses": [
+        "A large cell arc merits priority local-cone and current-library inspection.",
+        "A larger equivalent drive cell is only a hypothesis; it must be validated by an explicit preview."
+      ],
+      "recommended_tool_calls": [
+        "observe_dynamic.py --state <current_state>",
+        "inspect_local_cone_dynamic.py --instance <ranked_instance> --state <current_state>",
+        "inspect_candidates_dynamic.py --instance <ranked_instance> --state <current_state>",
+        "preview_action.py --state <same_state> --action <resize_action_json>"
+      ],
+      "recommended_action_policy": [
+        "Rank large visible cell arcs for diagnosis first.",
+        "Generate only functionally equivalent resize candidates returned by the current ODB/library query.",
+        "Commit only if a state-bound preview improves WNS and does not regress TNS."
+      ],
+      "forbidden_overgeneralizations": [
+        "Do not infer that the largest visible cell arc is the hidden root cause.",
+        "Do not infer that a larger drive-strength equivalent cell improves timing.",
+        "Do not apply a preview result from one state SHA-256 to a different state."
+      ],
+      "evidence_count": 1,
+      "counterexample_count": 1,
+      "version": 1
+    },
+    {
+      "skill_id": "ECO-RESIZE-NONMONOTONIC-001",
+      "title": "Treat equivalent-cell upsizing as a state-bound hypothesis, never a monotonic timing rule",
+      "status": "verified",
+      "confidence": 0.54,
+      "scope": {
+        "case_id": "jpeg-local-derate-01",
+        "design": "jpeg_encoder",
+        "platform": "asap7",
+        "state_features": {
+          "analysis_stage": "post_route",
+          "action_family": "MAJx2_ASAP7_75t_R to MAJx3_ASAP7_75t_R",
+          "state_binding_required": true
+        }
+      },
+      "trigger_features": {
+        "candidate_catalog": "Current ODB returns an equivalent larger-drive master.",
+        "decision_risk": "Assuming larger drive necessarily reduces critical-path delay."
+      },
+      "hypotheses": [
+        "Equivalent-cell upsizing can alter delay, input slew, load interaction and localized placement effects in a state-dependent manner.",
+        "The action should be retained only when a current-state routed-SPEF preview improves WNS without regressing TNS."
+      ],
+      "recommended_tool_calls": [
+        "inspect_candidates_dynamic.py --instance <target> --state <current_state>",
+        "preview_action.py --state <same_state> --action <resize_action_json>",
+        "commit_resize.py commit <episode> <same_state_preview_json>"
+      ],
+      "recommended_action_policy": [
+        "Generate a resize hypothesis only from current-ODB equivalent cells.",
+        "Preview before commit, even when the target is a top-ranked cell arc.",
+        "Record a negative outcome as a state-bound counterexample and avoid duplicate preview on the same state/action pair."
+      ],
+      "forbidden_overgeneralizations": [
+        "Do not conclude that MAJx3 is globally harmful from a single state-bound preview.",
+        "Do not reuse a preview result after the episode current-state SHA-256 changes.",
+        "Do not promote the card without a legal, parsed OpenROAD preview/commit artifact."
+      ],
+      "evidence_count": 1,
+      "counterexample_count": 0,
+      "version": 2
+    }
+  ],
+  "reference_only_knowledge": [
+    {
+      "knowledge_id": "KNOW-HARNESS-OPENROAD-001",
+      "title": "Harnessed ECO exploration: compressed history, snapshots and explicit primitive actions",
+      "status": "reference_only",
+      "source": {
+        "title": "AgenticPD: A Stage-Aware Agentic Framework for Physical Design QoR Optimization; OpenROAD Gate Resizer documentation",
+        "url": "https://arxiv.org/html/2607.04758v1 ; https://openroad.readthedocs.io/en/latest/main/src/rsz/README.html",
+        "source_type": "official_documentation",
+        "retrieved_at": "2026-08-14"
+      },
+      "claims": [
+        {
+          "claim": "Agentic optimization requires a harness that provides structured observation, compressed history and checkpoint reuse rather than raw, ever-growing logs.",
+          "source_support": "AgenticPD describes an observation tool that produces a compressed search state profile and checkpoint-based branching.",
+          "local_translation": "Episode context should contain current-state SHA, QoR, top arcs, bounded cone facts, retrieved skills, attempted-action fingerprints and budgets; immutable ODB snapshots permit undo/branching.",
+          "required_local_test": "Verify that a proposed preview action is tied to current state SHA and that a negative preview is excluded on repeat proposal within the same state.",
+          "forbidden_inference": "Do not claim full multi-stage AgenticPD behavior; this project is a single post-route ECO stage."
+        },
+        {
+          "claim": "Equivalent-cell and usable-buffer discovery must use the current library/ODB; topology-changing buffer evaluation needs explicit fidelity handling.",
+          "source_support": "OpenROAD documents report_equiv_cells, report_buffers -filtered and placement-based parasitic estimation; it also documents that repair_design/repair_timing perform multi-action automatic optimization.",
+          "local_translation": "Use only current-ODB equivalent cells and filtered buffers for action masks. For buffer insertion, compare placement-RC baseline/candidate and label non-signoff fidelity. Never call repair_design or repair_timing.",
+          "required_local_test": "Run one explicit preview action with check_placement and recorded QoR; verify prohibited commands do not appear in generated Tcl.",
+          "forbidden_inference": "Do not treat placement-RC buffer preview as routed signoff or use automatic repair as an oracle."
+        }
+      ],
+      "translation_policy": "A reference-only claim may create a provisional hypothesis or propose a permitted tool call. It may not create a verified skill, bypass an action mask, commit an ODB state, or override a negative preview."
+    },
+    {
+      "knowledge_id": "KNOW-IR-ECO-001",
+      "title": "IR-aware ECO sizing: neighborhood state and masked sequential actions",
+      "status": "reference_only",
+      "source": {
+        "title": "IR-Aware ECO Timing Optimization Using Reinforcement Learning",
+        "url": "https://arxiv.org/html/2402.07781v2",
+        "source_type": "paper",
+        "retrieved_at": "2026-08-14"
+      },
+      "claims": [
+        {
+          "claim": "Late-stage ECO optimization benefits from limiting perturbation and choosing library cell sizes sequentially with incremental timing feedback.",
+          "source_support": "The paper formulates post-PD IR-induced timing recovery as low-perturbation ECO gate sizing with sequential decisions and incremental timing updates.",
+          "local_translation": "Keep one atomic action per preview/commit; retain ODB snapshots and evaluate each action with current-state QoR.",
+          "required_local_test": "A state-bound preview plus physical legality check and non-regressing WNS/TNS validation before commit.",
+          "forbidden_inference": "Do not claim the project implements RL-LR-Sizer, IR-voltage features or its reward function."
+        },
+        {
+          "claim": "Choosing gates using local connectivity and electrical features is preferable to treating each instance as independent.",
+          "source_support": "The paper uses directed neighborhood features including slack, slew, load, instance type and IR voltage, with an action mask around critical-path neighborhoods.",
+          "local_translation": "Use ranked critical arcs, local driver/load net summaries, slew/cap/fanout and neighboring path effects to select a bounded diagnostic cone.",
+          "required_local_test": "Compare the chosen action against preview evidence; record whether local-cone features helped or misled the decision.",
+          "forbidden_inference": "Do not expose or infer the hidden derate instance list/factor from this card."
+        }
+      ],
+      "translation_policy": "A reference-only claim may create a provisional hypothesis or propose a permitted tool call. It may not create a verified skill, bypass an action mask, commit an ODB state, or override a negative preview."
+    }
+  ],
+  "reference_knowledge_guard": "Reference-only knowledge may propose a provisional hypothesis or permitted observation/preview. It cannot authorize a commit, bypass action masks, overwrite state, or override local OpenROAD evidence.",
+  "same_state_preview_history": [
+    {
+      "artifact": "runs/preview-action-20260814-120219/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29736",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|u29736|MAJx3_ASAP7_75t_R",
+      "status": "ok",
+      "delta_wns_ps": -2.4899999999999984,
+      "delta_tns_ps": -4.98,
+      "physical_legal": true
+    }
+  ],
+  "excluded_action_keys": [
+    "resize_cell|u29736|MAJx3_ASAP7_75t_R"
+  ],
+  "diagnosis": {
+    "selected_instance": "u29739",
+    "selection_reason": "highest-ranked visible critical arc with a fresh current-ODB equivalent resize candidate within bounded top-6 exploration",
+    "visible_global_arc": {
+      "instance": "u29739",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29739/C",
+      "output_pin": "u29739/Y",
+      "input_net": "n26482",
+      "output_net": "n26483",
+      "cell_arc_delay_ps": 36.6,
+      "output_slew_ps": 20.3,
+      "output_load_capacitance_fF": 5.176,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": -22.35
+    },
+    "local_delay_decomposition": {
+      "cell_arc_delay_ps": 36.6,
+      "next_net_delay_ps": 2.6,
+      "next_net_to_cell_ratio": 0.071,
+      "output_net": "n26483",
+      "output_net_load_count": 3
+    },
+    "buffer_policy": "not generated: buffer insertion requires a legal placement policy and a measured net-delay/fanout rationale"
+  },
+  "neighborhood_frontier": [
+    {
+      "instance": "u29738",
+      "reason": "immediate_upstream"
+    },
+    {
+      "instance": "u29740",
+      "reason": "immediate_downstream"
+    },
+    {
+      "instance": "u30259",
+      "reason": "shared_net_load"
+    },
+    {
+      "instance": "u30260",
+      "reason": "shared_net_load"
+    },
+    {
+      "instance": "u30268",
+      "reason": "shared_net_load"
+    },
+    {
+      "instance": "u30269",
+      "reason": "shared_net_load"
+    },
+    {
+      "instance": "u30270",
+      "reason": "shared_net_load"
+    },
+    {
+      "instance": "u30794",
+      "reason": "shared_net_load"
+    }
+  ],
+  "action_mask": {
+    "resize_cell": [
+      {
+        "type": "resize_cell",
+        "instance": "u29739",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      }
+    ],
+    "insert_buffer": [],
+    "stop": true
+  },
+  "rule_policy_proposal": {
+    "type": "resize_cell",
+    "instance": "u29739",
+    "target_master": "MAJx3_ASAP7_75t_R"
+  },
+  "required_next_step": "Run preview_action.py only with an action from action_mask against current_state; commit is prohibited until state-bound preview passes the commit gate.",
+  "controller_contract": {
+    "odb_modified": false,
+    "preview_invoked": false,
+    "commit_invoked": false,
+    "automatic_repair_invoked": false
+  }
+}

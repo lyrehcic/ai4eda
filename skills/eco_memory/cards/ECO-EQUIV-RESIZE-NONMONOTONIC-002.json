@@ -1,0 +1,750 @@
+{
+  "skill_id": "ECO-EQUIV-RESIZE-NONMONOTONIC-002",
+  "title": "Treat functional-equivalent cell replacement as a state-bound hypothesis, not a monotonic timing rule",
+  "status": "verified",
+  "confidence": 0.95,
+  "scope": {
+    "case_id": "jpeg-local-derate-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7",
+    "state_features": {
+      "analysis_stage": "post_route",
+      "action_family": "functional-equivalent cell replacement",
+      "state_binding_required": true,
+      "evidence_correlation": "multiple outcomes on a single state must not be treated as independent proof"
+    }
+  },
+  "trigger_features": {
+    "candidate_catalog": "The current ODB returns one or more functionally equivalent replacement masters.",
+    "system_risk": "A visible critical segment has accumulated cell-delay contribution, but a replacement can alter timing, slew, loading, and local placement interactions."
+  },
+  "hypotheses": [
+    "A legal functional-equivalent replacement may improve, preserve, or degrade timing in a state-dependent way.",
+    "Repeated negative outcomes across different cell families are evidence against the current replacement direction, but do not prove the system case unfixable."
+  ],
+  "recommended_tool_calls": [
+    "inspect_system_cluster.py --state <current_state>",
+    "inspect_local_cone_dynamic.py --instance <target> --state <current_state>",
+    "inspect_candidates_dynamic.py --instance <target> --state <current_state>",
+    "preview_action.py --state <same_state> --action <action_json>"
+  ],
+  "recommended_action_policy": [
+    "Use current-ODB candidates only.",
+    "Preview before commit and bind evidence to current-state SHA-256.",
+    "When a system cluster is visible, use failures to change mechanism hypotheses rather than blindly repeating a cell family."
+  ],
+  "forbidden_overgeneralizations": [
+    "Do not infer a hidden perturbation root cause from a visible high-delay cluster.",
+    "Do not infer the full case is unfixable from a finite set of single-cell or two-cell previews.",
+    "Do not treat correlated previews on one state as independent evidence with unbounded confidence growth."
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-20260814155854",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-155838/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29748",
+          "target_master": "AO32x2_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -2.75,
+        "delta_tns_ps": -2.75,
+        "physical_legal": true,
+        "reflection": "Agent previewed u29748 to AO32x2_ASAP7_75t_R on the current state; legal=True, \u0394WNS=-2.75, \u0394TNS=-2.75. This refutes this state-bound resize hypothesis, not the system case."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814161315",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-161257/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.639999999999997,
+        "delta_tns_ps": -3.2900000000000027,
+        "physical_legal": true,
+        "reflection": "Agent previewed u29722 to MAJx3_ASAP7_75t_R on the current state; legal=True, \u0394WNS=-1.639999999999997, \u0394TNS=-3.2900000000000027. This refutes this state-bound resize hypothesis, not the system case."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814161404",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-161347/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.4499999999999993,
+        "delta_tns_ps": -6.899999999999999,
+        "physical_legal": true,
+        "reflection": "Agent previewed u29720 to AO22x1_ASAP7_75t_R on the current state; legal=True, \u0394WNS=-3.4499999999999993, \u0394TNS=-6.899999999999999. This refutes this state-bound resize hypothesis, not the system case."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816191155",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-191138/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.5600000000000023,
+        "delta_tns_ps": -7.129999999999999,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.5600000000000023, \u0394TNS=-7.129999999999999. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816191247",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-191231/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.5400000000000027,
+        "delta_tns_ps": -3.0799999999999983,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=-1.5400000000000027, \u0394TNS=-3.0799999999999983. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816192349",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-192333/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.4499999999999993,
+        "delta_tns_ps": -3.4499999999999993,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.4499999999999993, \u0394TNS=-3.4499999999999993. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816192439",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-192424/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.5399999999999991,
+        "delta_tns_ps": -1.5399999999999991,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=-1.5399999999999991, \u0394TNS=-1.5399999999999991. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816192708",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-192653/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816192729",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-192714/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816201912",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-201857/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.5600000000000023,
+        "delta_tns_ps": -7.129999999999999,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.5600000000000023, \u0394TNS=-7.129999999999999. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816201959",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-201943/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.5400000000000027,
+        "delta_tns_ps": -3.0799999999999983,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=-1.5400000000000027, \u0394TNS=-3.0799999999999983. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816202244",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-202229/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.4499999999999993,
+        "delta_tns_ps": -3.4499999999999993,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.4499999999999993, \u0394TNS=-3.4499999999999993. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816202556",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-202540/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816202641",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-202625/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816203825",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-203809/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.4499999999999993,
+        "delta_tns_ps": -3.4499999999999993,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.4499999999999993, \u0394TNS=-3.4499999999999993. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816203836",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-203821/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.5600000000000023,
+        "delta_tns_ps": -7.129999999999999,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.5600000000000023, \u0394TNS=-7.129999999999999. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816203939",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-203922/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.5399999999999991,
+        "delta_tns_ps": -1.5399999999999991,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=-1.5399999999999991, \u0394TNS=-1.5399999999999991. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204130",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-204114/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204217",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-204200/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204219",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-204202/preview.json",
+      "state_sha256": "786e3f2ad99f198538ba2c95f11065b550949f6dc9b9ac216b78ff7b6d5a1d62",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.5599999999999996,
+        "delta_tns_ps": -3.5599999999999996,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.5599999999999996, \u0394TNS=-3.5599999999999996. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204241",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-204224/preview.json",
+      "state_sha256": "786e3f2ad99f198538ba2c95f11065b550949f6dc9b9ac216b78ff7b6d5a1d62",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.6399999999999997,
+        "delta_tns_ps": -1.6399999999999997,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=-1.6399999999999997, \u0394TNS=-1.6399999999999997. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204759",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-204744/preview.json",
+      "state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.5600000000000023,
+        "delta_tns_ps": -7.129999999999999,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.5600000000000023, \u0394TNS=-7.129999999999999. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816205110",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-205055/preview.json",
+      "state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -3.4499999999999993,
+        "delta_tns_ps": -3.4499999999999993,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=-3.4499999999999993, \u0394TNS=-3.4499999999999993. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816205409",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-205355/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29720",
+          "target_master": "AO22x1_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29720 to AO22x1_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816205427",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260816-205413/preview.json",
+      "state_sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29722",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": 0.0,
+        "delta_tns_ps": 0.0,
+        "physical_legal": true,
+        "reflection": "Agent previewed resize u29722 to MAJx3_ASAP7_75t_R on current state; legal=True, \u0394WNS=0.0, \u0394TNS=0.0. This refutes only this state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    }
+  ],
+  "counterexamples": [],
+  "evidence_count": 0,
+  "counterexample_count": 0,
+  "version": 26,
+  "supersedes_for_generic_resize_evidence": "ECO-RESIZE-NONMONOTONIC-001",
+  "update_history": [
+    {
+      "timestamp": "2026-08-14T15:58:54",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814155854",
+      "relation": "supports",
+      "confidence_before": 0.4,
+      "confidence_after": 0.44,
+      "promoted_to_verified": true,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T16:13:15",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814161315",
+      "relation": "supports",
+      "confidence_before": 0.44,
+      "confidence_after": 0.48,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T16:14:04",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814161404",
+      "relation": "supports",
+      "confidence_before": 0.48,
+      "confidence_after": 0.52,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:11:55",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816191155",
+      "relation": "supports",
+      "confidence_before": 0.52,
+      "confidence_after": 0.56,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:12:47",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816191247",
+      "relation": "supports",
+      "confidence_before": 0.56,
+      "confidence_after": 0.6,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:23:49",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816192349",
+      "relation": "supports",
+      "confidence_before": 0.6,
+      "confidence_after": 0.64,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:24:39",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816192439",
+      "relation": "supports",
+      "confidence_before": 0.64,
+      "confidence_after": 0.68,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:27:08",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816192708",
+      "relation": "supports",
+      "confidence_before": 0.68,
+      "confidence_after": 0.72,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T19:27:29",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816192729",
+      "relation": "supports",
+      "confidence_before": 0.72,
+      "confidence_after": 0.76,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:19:12",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816201912",
+      "relation": "supports",
+      "confidence_before": 0.76,
+      "confidence_after": 0.8,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:19:59",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816201959",
+      "relation": "supports",
+      "confidence_before": 0.8,
+      "confidence_after": 0.84,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:22:44",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816202244",
+      "relation": "supports",
+      "confidence_before": 0.84,
+      "confidence_after": 0.88,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:25:56",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816202556",
+      "relation": "supports",
+      "confidence_before": 0.88,
+      "confidence_after": 0.92,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:26:41",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816202641",
+      "relation": "supports",
+      "confidence_before": 0.92,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:38:25",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816203825",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:38:36",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816203836",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:39:39",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816203939",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:41:30",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816204130",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:42:17",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816204217",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:42:19",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816204219",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:42:41",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816204241",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:47:59",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816204759",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:51:10",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816205110",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:54:09",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816205409",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-16T20:54:27",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260816205427",
+      "relation": "supports",
+      "confidence_before": 0.95,
+      "confidence_after": 0.95,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    }
+  ]
+}

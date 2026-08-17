@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "preview:0",
+    "hypothesis": "Resizing u29720 from AO22x2 to AO22x1 will reduce the target cell's load and output slew, improving the critical path slack by at least a small positive amount without worsening the downstream OAI21x1 path.",
+    "evidence": [
+      "Visible target u29720 AO22x2 has output slew 12.17 ps and drives net n26464 with total capacitance 1.651-2.316 fF.",
+      "Legal action templates for u29720 include resize_cell to AO22x1 (area 0.131 um2, leakage 3.59e-11 W) while current AO22x2 is 0.146 um2, 6.16e-11 W.",
+      "Critical path slack is -6.741 ps, with u29720 cell arc delay 25.4 ps on the failing path.",
+      "No positive previews have been recorded yet; prior actions are committed and not in this state's preview history."
+    ],
+    "expected_information_gain": "A preview will quantify the slack delta from the resize action. If positive/neutral, it validates down-sizing as a low-cost fix; if negative, it refutes this specific cell change and directs attention to upstream cell arc delays in the dominant segment.",
+    "why_not_other_options": "inspect_target:u29722 would provide observational evidence but no timing delta; measure_ppa is global and non-causal. preview:0 directly tests the only legal resize candidate for u29720 and can produce a decisive slack change.",
+    "confidence": 0.7
+  },
+  "usage": {
+    "prompt_tokens": 10578,
+    "completion_tokens": 352,
+    "total_tokens": 10930,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 10194
+  },
+  "context": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/contexts/round-009.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-223217/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

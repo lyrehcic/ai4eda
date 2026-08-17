@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference-only ECO Knowledge Card",
+  "type": "object",
+  "required": ["schema_version", "knowledge_id", "status", "source", "claims", "translation_policy", "provenance"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "knowledge_id": {"type": "string", "pattern": "^KNOW-[A-Z0-9-]+$"},
+    "title": {"type": "string"},
+    "status": {"const": "reference_only"},
+    "source": {
+      "type": "object",
+      "required": ["title", "url", "source_type", "retrieved_at"],
+      "properties": {
+        "title": {"type": "string"},
+        "url": {"type": "string"},
+        "source_type": {"enum": ["paper", "official_documentation", "tutorial", "forum"]},
+        "retrieved_at": {"type": "string"}
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source_support", "local_translation", "required_local_test", "forbidden_inference"],
+        "properties": {
+          "claim": {"type": "string"},
+          "source_support": {"type": "string"},
+          "local_translation": {"type": "string"},
+          "required_local_test": {"type": "string"},
+          "forbidden_inference": {"type": "string"}
+        }
+      }
+    },
+    "translation_policy": {"const": "A reference-only claim may create a provisional hypothesis or propose a permitted tool call. It may not create a verified skill, bypass an action mask, commit an ODB state, or override a negative preview."},
+    "provenance": {"type": "object"}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "plan": {
+    "primary_endpoint": "u28963/D",
+    "system_hypothesis": "cell_delay",
+    "supporting_evidence": [
+      "u29736/C->Y has visible cell_arc_delay_ps 37.0, the highest in primary segment and the top domain arc",
+      "primary segment delay sum is 438.7 ps across 12 cells, with u29736, u29739, u29729, u29732 alone contributing 145.0 ps of cell arc delay",
+      "u29739 output_load_capacitance_fF is 5.176 with cell_arc_delay 36.6 ps, showing high cell arc delay even at moderate load",
+      "the top five paths all share endpoint u28963/D with required_time_ps 803.2 and data_arrival_ps 825.6",
+      "the visible slack spread is tight: -22.35 to -20.13 ps across 5 paths, indicating a consistent cell-delay-limited segment"
+    ],
+    "alternative_hypotheses": [
+      "net_rc_or_branch_load",
+      "mixed"
+    ],
+    "information_plan": [
+      {
+        "instance": "u29736",
+        "why": "Has the highest cell arc delay (37.0 ps) and a relatively low output load (3.163 fF), making it a strong cell_delay vs net_rc discriminator"
+      },
+      {
+        "instance": "u29739",
+        "why": "Has high cell arc delay (36.6 ps) at higher load (5.176 fF) and output slew 20.3 ps; its micro-arc delay sensitivity can discriminate net_rc_or_branch_load"
+      }
+    ],
+    "experiment_plan": [
+      "Preview equivalent-functional resize of u29736 alone (e.g., MAJx2 to larger MAJ variant) and observe change in u29736/Y slew and u29736/C->Y arc delay",
+      "Preview equivalent-functional resize of u29739 alone and observe whether u29739/Y slew and downstream net load sensitivity dominate"
+    ],
+    "expected_discriminator": "If u29736 preview reduces arc delay significantly (e.g., >10 ps) without altered output slew, cell_delay is primary; if arc delay barely changes but downstream slew/load sensitivity shifts, net_rc_or_branch_load or mixed is indicated",
+    "stop_condition": "If either preview shows no timing improvement but cell size increases, stop cell_delay hypothesis for that instance; if repeated single-cell previews across the segment show no improvement, shift to mixed/insufficient_evidence",
+    "confidence": 0.6
+  },
+  "policy_artifact": "runs/deepseek-system-plan-20260814-163752/system_plan.json",
+  "usage": {
+    "prompt_tokens": 6167,
+    "completion_tokens": 575,
+    "total_tokens": 6742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 6167
+  },
+  "context": "runs/formal_experiments/formal-a-02/artifacts/system_plan_context.json"
+}

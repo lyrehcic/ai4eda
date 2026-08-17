@@ -1,0 +1,739 @@
+{
+  "task": "System-level JPEG/ASAP7 post-route ECO. Select one next declared operation or stop.",
+  "current_state": {
+    "index": 0,
+    "path": "runs/episodes/l1-exact-audit-04/states/state_000.odb",
+    "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+    "origin": "immutable_fault_seed_copy"
+  },
+  "budget": {
+    "observations_used": 2,
+    "observations_max": 25,
+    "previews_used": 0,
+    "previews_max": 10,
+    "commits_used": 0,
+    "commits_max": 10
+  },
+  "visible_evidence": {
+    "cones": {},
+    "catalogs": {},
+    "positive_previews": [],
+    "global": {
+      "qor": {
+        "wns_ps": -20.06,
+        "tns_ps": -20.64
+      },
+      "top_paths": [
+        {
+          "startpoint": "u29717/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -20.06,
+          "data_arrival_ps": 823.3,
+          "required_time_ps": 803.2
+        },
+        {
+          "startpoint": "u29717/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -20.06,
+          "data_arrival_ps": 823.3,
+          "required_time_ps": 803.2
+        },
+        {
+          "startpoint": "u29717/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -20.05,
+          "data_arrival_ps": 823.3,
+          "required_time_ps": 803.2
+        },
+        {
+          "startpoint": "u29717/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -19.19,
+          "data_arrival_ps": 822.4,
+          "required_time_ps": 803.2
+        },
+        {
+          "startpoint": "u29719/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -17.84,
+          "data_arrival_ps": 821.1,
+          "required_time_ps": 803.2
+        }
+      ],
+      "ranked_cell_arcs": [
+        {
+          "instance": "u29736",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29736/C",
+          "output_pin": "u29736/Y",
+          "input_net": "n26479",
+          "output_net": "n26480",
+          "cell_arc_delay_ps": 29.6,
+          "output_slew_ps": 13.47,
+          "output_load_capacitance_fF": 3.163,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29739",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29739/C",
+          "output_pin": "u29739/Y",
+          "input_net": "n26482",
+          "output_net": "n26483",
+          "cell_arc_delay_ps": 29.3,
+          "output_slew_ps": 20.3,
+          "output_load_capacitance_fF": 5.176,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29745",
+          "cell": "OA211x2_ASAP7_75t_R",
+          "input_pin": "u29745/B",
+          "output_pin": "u29745/Y",
+          "input_net": "n26485",
+          "output_net": "n26489",
+          "cell_arc_delay_ps": 29.2,
+          "output_slew_ps": 15.58,
+          "output_load_capacitance_fF": 3.14,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29729",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29729/C",
+          "output_pin": "u29729/Y",
+          "input_net": "n26472",
+          "output_net": "n26473",
+          "cell_arc_delay_ps": 28.6,
+          "output_slew_ps": 21.05,
+          "output_load_capacitance_fF": 5.516,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29738",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29738/C",
+          "output_pin": "u29738/Y",
+          "input_net": "n26481",
+          "output_net": "n26482",
+          "cell_arc_delay_ps": 28.6,
+          "output_slew_ps": 25.21,
+          "output_load_capacitance_fF": 7.062,
+          "evidence_path_index": 3,
+          "evidence_path_slack_ps": -19.19
+        },
+        {
+          "instance": "u29732",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29732/C",
+          "output_pin": "u29732/Y",
+          "input_net": "n26475",
+          "output_net": "n26476",
+          "cell_arc_delay_ps": 28.5,
+          "output_slew_ps": 21.65,
+          "output_load_capacitance_fF": 5.656,
+          "evidence_path_index": 3,
+          "evidence_path_slack_ps": -19.19
+        },
+        {
+          "instance": "u29750",
+          "cell": "AO222x2_ASAP7_75t_R",
+          "input_pin": "u29750/C2",
+          "output_pin": "u29750/Y",
+          "input_net": "n26493",
+          "output_net": "n25772",
+          "cell_arc_delay_ps": 27.9,
+          "output_slew_ps": 9.451,
+          "output_load_capacitance_fF": 0.737,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29740",
+          "cell": "AO21x1_ASAP7_75t_R",
+          "input_pin": "u29740/B",
+          "output_pin": "u29740/Y",
+          "input_net": "n26483",
+          "output_net": "n26484",
+          "cell_arc_delay_ps": 27.4,
+          "output_slew_ps": 30.22,
+          "output_load_capacitance_fF": 4.76,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29730",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29730/C",
+          "output_pin": "u29730/Y",
+          "input_net": "n26473",
+          "output_net": "n26474",
+          "cell_arc_delay_ps": 27.1,
+          "output_slew_ps": 15.23,
+          "output_load_capacitance_fF": 3.679,
+          "evidence_path_index": 0,
+          "evidence_path_slack_ps": -20.06
+        },
+        {
+          "instance": "u29731",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "input_pin": "u29731/C",
+          "output_pin": "u29731/Y",
+          "input_net": "n26474",
+          "output_net": "n26475",
+          "cell_arc_delay_ps": 27.0,
+          "output_slew_ps": 20.54,
+          "output_load_capacitance_fF": 5.292,
+          "evidence_path_index": 3,
+          "evidence_path_slack_ps": -19.19
+        }
+      ],
+      "artifact": "runs/observe-20260816-222825/raw_openroad.log"
+    },
+    "cluster": {
+      "unique_failing_paths": 4,
+      "shared_endpoint_clusters": [
+        {
+          "cluster_id": "endpoint:u28963/D",
+          "endpoint": "u28963/D",
+          "unique_path_count": 1,
+          "aggregate_negative_slack_ps": 20.06,
+          "members": [
+            {
+              "instance": "u29736",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 29.6,
+              "input_net": "n26479",
+              "output_net": "n26480",
+              "path_coverage": 1,
+              "mean_path_position": 18.0,
+              "cluster_priority": 29.6
+            },
+            {
+              "instance": "u29739",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 29.3,
+              "input_net": "n26482",
+              "output_net": "n26483",
+              "path_coverage": 1,
+              "mean_path_position": 21.0,
+              "cluster_priority": 29.3
+            },
+            {
+              "instance": "u29745",
+              "cell": "OA211x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 29.2,
+              "input_net": "n26485",
+              "output_net": "n26489",
+              "path_coverage": 1,
+              "mean_path_position": 24.0,
+              "cluster_priority": 29.2
+            },
+            {
+              "instance": "u29729",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.6,
+              "input_net": "n26472",
+              "output_net": "n26473",
+              "path_coverage": 1,
+              "mean_path_position": 11.0,
+              "cluster_priority": 28.6
+            },
+            {
+              "instance": "u29738",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.5,
+              "input_net": "n26481",
+              "output_net": "n26482",
+              "path_coverage": 1,
+              "mean_path_position": 20.0,
+              "cluster_priority": 28.5
+            },
+            {
+              "instance": "u29732",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.4,
+              "input_net": "n26475",
+              "output_net": "n26476",
+              "path_coverage": 1,
+              "mean_path_position": 14.0,
+              "cluster_priority": 28.4
+            },
+            {
+              "instance": "u29750",
+              "cell": "AO222x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 27.9,
+              "input_net": "n26493",
+              "output_net": "n25772",
+              "path_coverage": 1,
+              "mean_path_position": 27.0,
+              "cluster_priority": 27.9
+            },
+            {
+              "instance": "u29740",
+              "cell": "AO21x1_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 27.4,
+              "input_net": "n26483",
+              "output_net": "n26484",
+              "path_coverage": 1,
+              "mean_path_position": 22.0,
+              "cluster_priority": 27.4
+            },
+            {
+              "instance": "u29730",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 27.1,
+              "input_net": "n26473",
+              "output_net": "n26474",
+              "path_coverage": 1,
+              "mean_path_position": 12.0,
+              "cluster_priority": 27.1
+            },
+            {
+              "instance": "u29731",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 26.9,
+              "input_net": "n26474",
+              "output_net": "n26475",
+              "path_coverage": 1,
+              "mean_path_position": 13.0,
+              "cluster_priority": 26.9
+            },
+            {
+              "instance": "u29748",
+              "cell": "AO32x1_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.8,
+              "input_net": "n26489",
+              "output_net": "n26492",
+              "path_coverage": 1,
+              "mean_path_position": 25.0,
+              "cluster_priority": 25.8
+            },
+            {
+              "instance": "u29733",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.6,
+              "input_net": "n26476",
+              "output_net": "n26477",
+              "path_coverage": 1,
+              "mean_path_position": 15.0,
+              "cluster_priority": 25.6
+            },
+            {
+              "instance": "u29722",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.5,
+              "input_net": "n26465",
+              "output_net": "n26466",
+              "path_coverage": 1,
+              "mean_path_position": 3.0,
+              "cluster_priority": 25.5
+            },
+            {
+              "instance": "u29720",
+              "cell": "AO22x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.4,
+              "input_net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]",
+              "output_net": "n26464",
+              "path_coverage": 1,
+              "mean_path_position": 0.0,
+              "cluster_priority": 25.4
+            },
+            {
+              "instance": "u29737",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 24.5,
+              "input_net": "n26480",
+              "output_net": "n26481",
+              "path_coverage": 1,
+              "mean_path_position": 19.0,
+              "cluster_priority": 24.5
+            },
+            {
+              "instance": "u29726",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 21.0,
+              "input_net": "n26469",
+              "output_net": "n26470",
+              "path_coverage": 1,
+              "mean_path_position": 8.0,
+              "cluster_priority": 21.0
+            }
+          ],
+          "hypothesis": "Several visible cell arcs in paths ending at this endpoint may jointly contribute to the violation. This is a testable cone hypothesis, not an identification of the hidden perturbation."
+        },
+        {
+          "cluster_id": "endpoint:u26243/D",
+          "endpoint": "u26243/D",
+          "unique_path_count": 1,
+          "aggregate_negative_slack_ps": 8.759,
+          "members": [
+            {
+              "instance": "u27032",
+              "cell": "AO21x1_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 30.7,
+              "input_net": "n24031",
+              "output_net": "n24032",
+              "path_coverage": 1,
+              "mean_path_position": 20.0,
+              "cluster_priority": 30.7
+            },
+            {
+              "instance": "u27028",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.8,
+              "input_net": "n24027",
+              "output_net": "n24028",
+              "path_coverage": 1,
+              "mean_path_position": 16.0,
+              "cluster_priority": 28.8
+            },
+            {
+              "instance": "u27023",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.2,
+              "input_net": "n24022",
+              "output_net": "n24023",
+              "path_coverage": 1,
+              "mean_path_position": 11.0,
+              "cluster_priority": 28.2
+            },
+            {
+              "instance": "u27042",
+              "cell": "AO222x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.2,
+              "input_net": "n24041",
+              "output_net": "n23308",
+              "path_coverage": 1,
+              "mean_path_position": 25.0,
+              "cluster_priority": 28.2
+            },
+            {
+              "instance": "u27037",
+              "cell": "OA211x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.1,
+              "input_net": "n24033",
+              "output_net": "n24037",
+              "path_coverage": 1,
+              "mean_path_position": 22.0,
+              "cluster_priority": 28.1
+            },
+            {
+              "instance": "u27024",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.0,
+              "input_net": "n24023",
+              "output_net": "n24024",
+              "path_coverage": 1,
+              "mean_path_position": 12.0,
+              "cluster_priority": 28.0
+            },
+            {
+              "instance": "u27029",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 28.0,
+              "input_net": "n24028",
+              "output_net": "n24029",
+              "path_coverage": 1,
+              "mean_path_position": 17.0,
+              "cluster_priority": 28.0
+            },
+            {
+              "instance": "u27021",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 27.8,
+              "input_net": "n24020",
+              "output_net": "n24021",
+              "path_coverage": 1,
+              "mean_path_position": 9.0,
+              "cluster_priority": 27.8
+            },
+            {
+              "instance": "u27031",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 26.6,
+              "input_net": "n24030",
+              "output_net": "n24031",
+              "path_coverage": 1,
+              "mean_path_position": 19.0,
+              "cluster_priority": 26.6
+            },
+            {
+              "instance": "u27030",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 26.5,
+              "input_net": "n24029",
+              "output_net": "n24030",
+              "path_coverage": 1,
+              "mean_path_position": 18.0,
+              "cluster_priority": 26.5
+            },
+            {
+              "instance": "u27025",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 26.2,
+              "input_net": "n24024",
+              "output_net": "n24025",
+              "path_coverage": 1,
+              "mean_path_position": 13.0,
+              "cluster_priority": 26.2
+            },
+            {
+              "instance": "u27014",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.6,
+              "input_net": "n24013",
+              "output_net": "n24014",
+              "path_coverage": 1,
+              "mean_path_position": 2.0,
+              "cluster_priority": 25.6
+            },
+            {
+              "instance": "u27022",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 25.4,
+              "input_net": "n24021",
+              "output_net": "n24022",
+              "path_coverage": 1,
+              "mean_path_position": 10.0,
+              "cluster_priority": 25.4
+            },
+            {
+              "instance": "u27012",
+              "cell": "AO22x2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 24.8,
+              "input_net": "fdct_zigzag.dct_mod.dct_block_6.dct_unit_2.macu.mult_res[1]",
+              "output_net": "n24012",
+              "path_coverage": 1,
+              "mean_path_position": 0.0,
+              "cluster_priority": 24.8
+            },
+            {
+              "instance": "u27040",
+              "cell": "AO32x1_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 24.8,
+              "input_net": "n24037",
+              "output_net": "n24040",
+              "path_coverage": 1,
+              "mean_path_position": 23.0,
+              "cluster_priority": 24.8
+            },
+            {
+              "instance": "u27015",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "max_cell_arc_delay_ps": 22.4,
+              "input_net": "n24014",
+              "output_net": "n24015",
+              "path_coverage": 1,
+              "mean_path_position": 3.0,
+              "cluster_priority": 22.4
+            }
+          ],
+          "hypothesis": "Several visible cell arcs in paths ending at this endpoint may jointly contribute to the violation. This is a testable cone hypothesis, not an identification of the hidden perturbation."
+        }
+      ],
+      "dominant_topological_segments": [
+        {
+          "startpoint": "u29717/QN",
+          "endpoint": "u28963/D",
+          "slack_ps": -20.06,
+          "members": [
+            {
+              "instance": "u29720",
+              "cell": "AO22x2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 25.4
+            },
+            {
+              "instance": "u29722",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 25.5
+            },
+            {
+              "instance": "u29729",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.6
+            },
+            {
+              "instance": "u29730",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 27.1
+            },
+            {
+              "instance": "u29731",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 26.9
+            },
+            {
+              "instance": "u29732",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.4
+            },
+            {
+              "instance": "u29733",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 25.6
+            },
+            {
+              "instance": "u29736",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 29.6
+            },
+            {
+              "instance": "u29737",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 24.5
+            },
+            {
+              "instance": "u29738",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.5
+            },
+            {
+              "instance": "u29739",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 29.3
+            },
+            {
+              "instance": "u29740",
+              "cell": "AO21x1_ASAP7_75t_R",
+              "cell_arc_delay_ps": 27.4
+            }
+          ],
+          "segment_delay_sum_ps": 409.7,
+          "hypothesis": "A contiguous visible high-cell-delay segment exists; assess sequential atomic changes only through state-bound previews, never by assuming a multi-cell action will improve timing."
+        },
+        {
+          "startpoint": "u27009/QN",
+          "endpoint": "u26243/D",
+          "slack_ps": 8.759,
+          "members": [
+            {
+              "instance": "u27012",
+              "cell": "AO22x2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 24.8
+            },
+            {
+              "instance": "u27014",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 25.6
+            },
+            {
+              "instance": "u27021",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 27.8
+            },
+            {
+              "instance": "u27022",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 25.4
+            },
+            {
+              "instance": "u27023",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.2
+            },
+            {
+              "instance": "u27024",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.0
+            },
+            {
+              "instance": "u27025",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 26.2
+            },
+            {
+              "instance": "u27028",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.8
+            },
+            {
+              "instance": "u27029",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 28.0
+            },
+            {
+              "instance": "u27030",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 26.5
+            },
+            {
+              "instance": "u27031",
+              "cell": "MAJx2_ASAP7_75t_R",
+              "cell_arc_delay_ps": 26.6
+            },
+            {
+              "instance": "u27032",
+              "cell": "AO21x1_ASAP7_75t_R",
+              "cell_arc_delay_ps": 30.7
+            }
+          ],
+          "segment_delay_sum_ps": 407.7,
+          "hypothesis": "A contiguous visible high-cell-delay segment exists; assess sequential atomic changes only through state-bound previews, never by assuming a multi-cell action will improve timing."
+        }
+      ],
+      "system_boundary": "The cluster is derived only from visible timing paths. It does not reveal or infer the hidden derate instance list/factor, and it does not prove any member is a physical root cause.",
+      "artifact": "runs/inspect-cluster-20260816-222838/raw_openroad.log"
+    }
+  },
+  "same_state_preview_history": [],
+  "verified_skills": [
+    {
+      "skill_id": "ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001",
+      "confidence": 0.86,
+      "version": 4,
+      "title": "Preview visible downstream filtered buffers as candidate removals before resizing"
+    }
+  ],
+  "reference_knowledge": [
+    {
+      "knowledge_id": "KNOW-HARNESS-OPENROAD-001",
+      "title": "Harnessed ECO exploration: compressed history, snapshots and explicit primitive actions",
+      "status": "reference_only"
+    },
+    {
+      "knowledge_id": "KNOW-IR-ECO-001",
+      "title": "IR-aware ECO sizing: neighborhood state and masked sequential actions",
+      "status": "reference_only"
+    }
+  ],
+  "reference_knowledge_guard": "Reference-only knowledge may propose a provisional hypothesis or permitted observation/preview. It cannot authorize a commit, bypass action masks, overwrite state, or override local OpenROAD evidence.",
+  "controller_phase": "mechanism_exploration",
+  "tool_mask": [
+    {
+      "id": "inspect_target:u29720",
+      "tool": "inspect_target",
+      "params": {
+        "instance": "u29720"
+      },
+      "purpose": "Stage-A mechanism evidence: inspect this previously untried cluster member's local cell/net mechanism, neighborhood, and current-ODB candidates."
+    },
+    {
+      "id": "inspect_target:u29722",
+      "tool": "inspect_target",
+      "params": {
+        "instance": "u29722"
+      },
+      "purpose": "Stage-A mechanism evidence: inspect this previously untried cluster member's local cell/net mechanism, neighborhood, and current-ODB candidates."
+    },
+    {
+      "id": "measure_ppa",
+      "tool": "measure_ppa",
+      "params": {},
+      "purpose": "Measure current timing, area, utilization and vectorless power for audit."
+    }
+  ],
+  "stop_allowed": false,
+  "controller_constraints": {
+    "one_tool_call_per_round": true,
+    "reference_odb_immutable": true,
+    "automatic_repair_forbidden": true,
+    "sequence_preview_temporary_only": true,
+    "hidden_derate_unavailable": true,
+    "stop_requires_controller_authorization": true
+  }
+}

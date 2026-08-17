@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "skill_id": "ECO-RESIZE-NONMONOTONIC-001",
+  "title": "Treat equivalent-cell upsizing as a state-bound hypothesis, never a monotonic timing rule",
+  "status": "verified",
+  "scope": {
+    "case_id": "jpeg-local-derate-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7",
+    "state_features": {
+      "analysis_stage": "post_route",
+      "action_family": "MAJx2_ASAP7_75t_R to MAJx3_ASAP7_75t_R",
+      "state_binding_required": true
+    }
+  },
+  "trigger_features": {
+    "candidate_catalog": "Current ODB returns an equivalent larger-drive master.",
+    "decision_risk": "Assuming larger drive necessarily reduces critical-path delay."
+  },
+  "hypotheses": [
+    "Equivalent-cell upsizing can alter delay, input slew, load interaction and localized placement effects in a state-dependent manner.",
+    "The action should be retained only when a current-state routed-SPEF preview improves WNS without regressing TNS."
+  ],
+  "recommended_tool_calls": [
+    "inspect_candidates_dynamic.py --instance <target> --state <current_state>",
+    "preview_action.py --state <same_state> --action <resize_action_json>",
+    "commit_resize.py commit <episode> <same_state_preview_json>"
+  ],
+  "recommended_action_policy": [
+    "Generate a resize hypothesis only from current-ODB equivalent cells.",
+    "Preview before commit, even when the target is a top-ranked cell arc.",
+    "Record a negative outcome as a state-bound counterexample and avoid duplicate preview on the same state/action pair."
+  ],
+  "forbidden_overgeneralizations": [
+    "Do not conclude that MAJx3 is globally harmful from a single state-bound preview.",
+    "Do not reuse a preview result after the episode current-state SHA-256 changes.",
+    "Do not promote the card without a legal, parsed OpenROAD preview/commit artifact."
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-20260814132258",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-120219/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29736",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -2.4899999999999984,
+        "delta_tns_ps": -4.98,
+        "physical_legal": true,
+        "reflection": "Top-ranked u29736 had a legal state-bound MAJx3 preview, but WNS regressed by 2.49 ps and TNS by 4.98 ps; this supports treating upsizing as a preview-required hypothesis rather than a monotonic rule."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814140053",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-135829/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29739",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.4499999999999993,
+        "delta_tns_ps": -2.900000000000002,
+        "physical_legal": true,
+        "reflection": "The controller selected fresh high-arc u29739 after excluding u29736 on the same state. The legal MAJx3 preview still regressed WNS by 1.45 ps and TNS by 2.90 ps, providing a second state-bound confirmation that equivalent upsizing is not a monotonic fix."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814141225",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-141209/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29729",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.1699999999999982,
+        "delta_tns_ps": -2.34,
+        "physical_legal": true,
+        "reflection": "Rule-policy preview of u29729 to MAJx3_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -1.17 ps and TNS by -2.34 ps. This is state-bound evidence that equivalent upsizing requires preview rather than a monotonic assumption."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814141243",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-141226/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29732",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.1899999999999977,
+        "delta_tns_ps": -2.3800000000000026,
+        "physical_legal": true,
+        "reflection": "Rule-policy preview of u29732 to MAJx3_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -1.19 ps and TNS by -2.38 ps. This is state-bound evidence that equivalent upsizing requires preview rather than a monotonic assumption."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814141447",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-141431/preview.json",
+      "state_sha256": "80eade24e1c7427e93d1d2b0ee4781c4ece25d06a2f6d4049c7a4ebd83af078e",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29736",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -2.4899999999999984,
+        "delta_tns_ps": -4.990000000000002,
+        "physical_legal": true,
+        "reflection": "Rule-policy preview of u29736 to MAJx3_ASAP7_75t_R on state 80eade24e1c7 was legal but changed WNS by -2.49 ps and TNS by -4.99 ps. This is state-bound evidence that equivalent upsizing requires preview rather than a monotonic assumption."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814142831",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-142817/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29735",
+          "target_master": "AOI21xp33_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -10.769999999999996,
+        "delta_tns_ps": -21.9,
+        "physical_legal": true,
+        "reflection": "Lazy-frontier preview of u29735 to AOI21xp33_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -10.77 ps and TNS by -21.90 ps. This is state-bound evidence that this equivalent resize is not a monotonic fix."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814142905",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-142851/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29737",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.6600000000000001,
+        "delta_tns_ps": -3.330000000000002,
+        "physical_legal": true,
+        "reflection": "Lazy-frontier preview of u29737 to MAJx3_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -1.66 ps and TNS by -3.33 ps. This is state-bound evidence that this equivalent resize is not a monotonic fix."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814142941",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-142925/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29734",
+          "target_master": "NOR2xp33_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -14.579999999999998,
+        "delta_tns_ps": -33.33,
+        "physical_legal": true,
+        "reflection": "Lazy-frontier preview of u29734 to NOR2xp33_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -14.58 ps and TNS by -33.33 ps. This is state-bound evidence that this equivalent resize is not a monotonic fix."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814143016",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-143001/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29733",
+          "target_master": "MAJx3_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -1.9499999999999993,
+        "delta_tns_ps": -3.900000000000002,
+        "physical_legal": true,
+        "reflection": "Lazy-frontier preview of u29733 to MAJx3_ASAP7_75t_R on state 68d0be28d417 was legal but changed WNS by -1.95 ps and TNS by -3.90 ps. This is state-bound evidence that this equivalent resize is not a monotonic fix."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260814150422",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-150405/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": {
+          "type": "resize_cell",
+          "instance": "u29735",
+          "target_master": "AOI21xp5_ASAP7_75t_R"
+        },
+        "delta_wns_ps": -8.419999999999998,
+        "delta_tns_ps": -16.85,
+        "physical_legal": true,
+        "reflection": "DeepSeek selected u29735 to AOI21xp5_ASAP7_75t_R using current-state evidence. The legal preview changed WNS by -8.42 ps and TNS by -16.85 ps; this result updates the state-bound resize hypothesis."
+      },
+      "claim_relation": "supports"
+    }
+  ],
+  "counterexamples": [],
+  "confidence": 0.9,
+  "version": 11,
+  "provenance": {
+    "created_by": "agent",
+    "created_at": "2026-08-14",
+    "update_policy": "Only a successfully parsed OpenROAD preview/commit artifact may be attached as experimental evidence."
+  },
+  "update_history": [
+    {
+      "timestamp": "2026-08-14T13:22:58",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814132258",
+      "relation": "supports",
+      "confidence_before": 0.5,
+      "confidence_after": 0.54,
+      "promoted_to_verified": true,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:00:53",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814140053",
+      "relation": "supports",
+      "confidence_before": 0.54,
+      "confidence_after": 0.58,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:12:25",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814141225",
+      "relation": "supports",
+      "confidence_before": 0.58,
+      "confidence_after": 0.62,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:12:43",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814141243",
+      "relation": "supports",
+      "confidence_before": 0.62,
+      "confidence_after": 0.66,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:14:47",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814141447",
+      "relation": "supports",
+      "confidence_before": 0.66,
+      "confidence_after": 0.7,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:28:31",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814142831",
+      "relation": "supports",
+      "confidence_before": 0.7,
+      "confidence_after": 0.74,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:29:05",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814142905",
+      "relation": "supports",
+      "confidence_before": 0.74,
+      "confidence_after": 0.78,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:29:41",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814142941",
+      "relation": "supports",
+      "confidence_before": 0.78,
+      "confidence_after": 0.82,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T14:30:16",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814143016",
+      "relation": "supports",
+      "confidence_before": 0.82,
+      "confidence_after": 0.86,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    },
+    {
+      "timestamp": "2026-08-14T15:04:22",
+      "operation": "add_preview_evidence",
+      "evidence_id": "EV-20260814150422",
+      "relation": "supports",
+      "confidence_before": 0.86,
+      "confidence_after": 0.9,
+      "promoted_to_verified": false,
+      "guard": "Artifact parsed; status ok; legal placement true; numeric deltas and state SHA-256 present."
+    }
+  ]
+}

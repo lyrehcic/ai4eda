@@ -1,0 +1,376 @@
+{
+  "run_id": "inspect-cone-20260816-223155",
+  "status": "ok",
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-04/states/state_001.odb",
+    "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df"
+  },
+  "target_instance": "u29720",
+  "instance": {
+    "name": "u29720",
+    "master_full": "asap7sc7p5t_AO_RVT_FF_nldm_211120/AO22x2_ASAP7_75t_R",
+    "master": "AO22x2_ASAP7_75t_R"
+  },
+  "connected_pins": [
+    {
+      "pin": "u29720/A1",
+      "direction": "input",
+      "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.result[1]"
+    },
+    {
+      "pin": "u29720/A2",
+      "direction": "input",
+      "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+    },
+    {
+      "pin": "u29720/B1",
+      "direction": "input",
+      "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.result[0]"
+    },
+    {
+      "pin": "u29720/B2",
+      "direction": "input",
+      "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[0]"
+    },
+    {
+      "pin": "u29720/Y",
+      "direction": "output",
+      "net": "n26464"
+    }
+  ],
+  "local_max_path_summaries": [
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.741,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/A2",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "output_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/Y",
+          "net": "n26464"
+        },
+        "input_arrival_ps": 186.1,
+        "output_arrival_ps": 211.5,
+        "input_slew_ps": 32.25,
+        "output_slew_ps": 12.17,
+        "output_load_capacitance_fF": 2.308,
+        "cell_arc_delay_ps": 25.4,
+        "immediate_upstream": {
+          "instance": "u29717",
+          "cell": "DFFHQNx1_ASAP7_75t_R",
+          "pin": "u29717/QN",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "immediate_downstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/B",
+          "net": "n26464"
+        },
+        "next_net_delay_ps": 0.2
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.741,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/A2",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "output_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/Y",
+          "net": "n26464"
+        },
+        "input_arrival_ps": 186.1,
+        "output_arrival_ps": 211.5,
+        "input_slew_ps": 32.25,
+        "output_slew_ps": 12.17,
+        "output_load_capacitance_fF": 2.308,
+        "cell_arc_delay_ps": 25.4,
+        "immediate_upstream": {
+          "instance": "u29717",
+          "cell": "DFFHQNx1_ASAP7_75t_R",
+          "pin": "u29717/QN",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "immediate_downstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/B",
+          "net": "n26464"
+        },
+        "next_net_delay_ps": 0.2
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.732,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/A2",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "output_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/Y",
+          "net": "n26464"
+        },
+        "input_arrival_ps": 186.1,
+        "output_arrival_ps": 211.5,
+        "input_slew_ps": 32.25,
+        "output_slew_ps": 12.17,
+        "output_load_capacitance_fF": 2.308,
+        "cell_arc_delay_ps": 25.4,
+        "immediate_upstream": {
+          "instance": "u29717",
+          "cell": "DFFHQNx1_ASAP7_75t_R",
+          "pin": "u29717/QN",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "immediate_downstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/B",
+          "net": "n26464"
+        },
+        "next_net_delay_ps": 0.2
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -5.87,
+      "data_arrival_ps": 809.1,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/A2",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "output_point": {
+          "instance": "u29720",
+          "cell": "AO22x2_ASAP7_75t_R",
+          "pin": "u29720/Y",
+          "net": "n26464"
+        },
+        "input_arrival_ps": 186.1,
+        "output_arrival_ps": 210.6,
+        "input_slew_ps": 32.25,
+        "output_slew_ps": 12.17,
+        "output_load_capacitance_fF": 2.308,
+        "cell_arc_delay_ps": 24.5,
+        "immediate_upstream": {
+          "instance": "u29717",
+          "cell": "DFFHQNx1_ASAP7_75t_R",
+          "pin": "u29717/QN",
+          "net": "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]"
+        },
+        "immediate_downstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/B",
+          "net": "n26464"
+        },
+        "next_net_delay_ps": 0.3
+      }
+    }
+  ],
+  "connected_net_summaries": {
+    "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[0]": {
+      "driver_count": 1,
+      "load_count": 4,
+      "wire_capacitance": "0.595-0.595",
+      "total_capacitance": "2.541-3.767",
+      "driver_pins": [
+        {
+          "pin": "u29719/QN",
+          "direction": "output",
+          "cell": "DFFHQNx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29720/B2",
+          "direction": "input",
+          "cell": "AO22x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30870/B",
+          "direction": "input",
+          "cell": "AND3x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30877/B",
+          "direction": "input",
+          "cell": "AND2x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30880/A2",
+          "direction": "input",
+          "cell": "AOI22x1_ASAP7_75t_R"
+        }
+      ]
+    },
+    "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.macu.mult_res[1]": {
+      "driver_count": 1,
+      "load_count": 4,
+      "wire_capacitance": "0.491-0.491",
+      "total_capacitance": "3.172-3.881",
+      "driver_pins": [
+        {
+          "pin": "u29717/QN",
+          "direction": "output",
+          "cell": "DFFHQNx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29720/A2",
+          "direction": "input",
+          "cell": "AO22x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u29721/A2",
+          "direction": "input",
+          "cell": "OAI21x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30868/A",
+          "direction": "input",
+          "cell": "INVx1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30869/B",
+          "direction": "input",
+          "cell": "XNOR2x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.result[0]": {
+      "driver_count": 1,
+      "load_count": 3,
+      "wire_capacitance": "0.255",
+      "total_capacitance": "1.401-2.093",
+      "driver_pins": [
+        {
+          "pin": "u29718/QN",
+          "direction": "output",
+          "cell": "DFFHQNx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29720/B1",
+          "direction": "input",
+          "cell": "AO22x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30870/A",
+          "direction": "input",
+          "cell": "AND3x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30878/B",
+          "direction": "input",
+          "cell": "AND2x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "fdct_zigzag.dct_mod.dct_block_2.dct_unit_6.result[1]": {
+      "driver_count": 1,
+      "load_count": 4,
+      "wire_capacitance": "0.445-0.445",
+      "total_capacitance": "3.340-4.016",
+      "driver_pins": [
+        {
+          "pin": "u29716/QN",
+          "direction": "output",
+          "cell": "DFFHQNx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29720/A1",
+          "direction": "input",
+          "cell": "AO22x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u29721/A1",
+          "direction": "input",
+          "cell": "OAI21x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30867/A",
+          "direction": "input",
+          "cell": "INVx1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30869/A",
+          "direction": "input",
+          "cell": "XNOR2x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "n26464": {
+      "driver_count": 1,
+      "load_count": 2,
+      "wire_capacitance": "0.303-0.303",
+      "total_capacitance": "1.651-2.316",
+      "driver_pins": [
+        {
+          "pin": "u29720/Y",
+          "direction": "output",
+          "cell": "AO22x2_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29721/B",
+          "direction": "input",
+          "cell": "OAI21x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30872/B",
+          "direction": "input",
+          "cell": "AO21x1_ASAP7_75t_R"
+        }
+      ]
+    }
+  },
+  "parse_error": null,
+  "raw_log": "runs/inspect-cone-20260816-223155/raw_openroad.log"
+}

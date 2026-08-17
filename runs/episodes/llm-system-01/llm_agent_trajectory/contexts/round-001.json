@@ -1,0 +1,208 @@
+{
+  "task": "System-level JPEG/ASAP7 post-route ECO. Select one next declared operation or stop.",
+  "current_state": {
+    "index": 0,
+    "path": "runs/episodes/llm-system-01/states/state_000.odb",
+    "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+    "origin": "immutable_reference_copy"
+  },
+  "budget": {
+    "observations_used": 0,
+    "observations_max": 20,
+    "previews_used": 0,
+    "previews_max": 12,
+    "commits_used": 0,
+    "commits_max": 12
+  },
+  "visible_evidence": {
+    "cones": {},
+    "catalogs": {},
+    "positive_previews": []
+  },
+  "same_state_preview_history": [
+    {
+      "artifact": "runs/preview-action-20260814-120219/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29736",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29736\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -2.4899999999999984,
+      "delta_tns_ps": -4.98,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-135829/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29739",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29739\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -1.4499999999999993,
+      "delta_tns_ps": -2.900000000000002,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-141209/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29729",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29729\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -1.1699999999999982,
+      "delta_tns_ps": -2.34,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-141226/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29732",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29732\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -1.1899999999999977,
+      "delta_tns_ps": -2.3800000000000026,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-141243/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29738",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29738\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": 0.08999999999999986,
+      "delta_tns_ps": 0.17999999999999972,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-142817/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29735",
+        "target_master": "AOI21xp33_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29735\",\"target_master\":\"AOI21xp33_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -10.769999999999996,
+      "delta_tns_ps": -21.9,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-142851/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29737",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29737\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -1.6600000000000001,
+      "delta_tns_ps": -3.330000000000002,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-142925/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29734",
+        "target_master": "NOR2xp33_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29734\",\"target_master\":\"NOR2xp33_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -14.579999999999998,
+      "delta_tns_ps": -33.33,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-143001/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29733",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29733\",\"target_master\":\"MAJx3_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -1.9499999999999993,
+      "delta_tns_ps": -3.900000000000002,
+      "physical_legal": true
+    },
+    {
+      "artifact": "runs/preview-action-20260814-150405/preview.json",
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29735",
+        "target_master": "AOI21xp5_ASAP7_75t_R"
+      },
+      "action_key": "resize_cell|{\"instance\":\"u29735\",\"target_master\":\"AOI21xp5_ASAP7_75t_R\",\"type\":\"resize_cell\"}",
+      "status": "ok",
+      "delta_wns_ps": -8.419999999999998,
+      "delta_tns_ps": -16.85,
+      "physical_legal": true
+    }
+  ],
+  "verified_skills": [
+    {
+      "skill_id": "ECO-RESIZE-NONMONOTONIC-001",
+      "confidence": 0.9,
+      "version": 11,
+      "title": "Treat equivalent-cell upsizing as a state-bound hypothesis, never a monotonic timing rule"
+    },
+    {
+      "skill_id": "ECO-BUFFER-LOWNET-001",
+      "confidence": 0.78,
+      "version": 1,
+      "title": "Deprioritize branch buffer insertion when local cell delay dominates immediate net delay"
+    },
+    {
+      "skill_id": "ECO-CELL-ARC-001",
+      "confidence": 0.72,
+      "version": 1,
+      "title": "Large visible cell arc is a diagnostic priority, not an automatic upsizing decision"
+    }
+  ],
+  "reference_knowledge": [
+    {
+      "knowledge_id": "KNOW-HARNESS-OPENROAD-001",
+      "title": "Harnessed ECO exploration: compressed history, snapshots and explicit primitive actions",
+      "status": "reference_only"
+    },
+    {
+      "knowledge_id": "KNOW-IR-ECO-001",
+      "title": "IR-aware ECO sizing: neighborhood state and masked sequential actions",
+      "status": "reference_only"
+    }
+  ],
+  "reference_knowledge_guard": "Reference-only knowledge may propose a provisional hypothesis or permitted observation/preview. It cannot authorize a commit, bypass action masks, overwrite state, or override local OpenROAD evidence.",
+  "tool_mask": [
+    {
+      "id": "observe_system",
+      "tool": "observe_system",
+      "params": {},
+      "purpose": "Obtain current WNS/TNS, visible critical paths and a shared system-cluster hypothesis together."
+    },
+    {
+      "id": "measure_ppa",
+      "tool": "measure_ppa",
+      "params": {},
+      "purpose": "Measure current timing, area, utilization and vectorless power for audit."
+    }
+  ],
+  "controller_constraints": {
+    "one_tool_call_per_round": true,
+    "reference_odb_immutable": true,
+    "automatic_repair_forbidden": true,
+    "sequence_preview_temporary_only": true,
+    "hidden_derate_unavailable": true
+  }
+}

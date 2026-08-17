@@ -1,0 +1,43 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "run_id": "preview-action-20260816-221821",
+  "status": "ok",
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-02/states/state_000.odb",
+    "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd"
+  },
+  "action_source": "runs/episodes/l1-exact-audit-02/agent_actions/action-20260816-221821.json",
+  "action": {
+    "type": "resize_cell",
+    "instance": "u29720",
+    "target_master": "AO22x1_ASAP7_75t_R"
+  },
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "physical_checks": {
+    "fillers_removed_in_temporary_session": true,
+    "detailed_placement_max_displacement_um": 5,
+    "check_placement_legal": true,
+    "remove_buffer_target_resolved_exactly_once": true,
+    "native_remove_buffers_count": null,
+    "exact_native_buffer_removal": true
+  },
+  "raw_log": "runs/preview-action-20260816-221821/raw_openroad.log",
+  "qor_models": {
+    "routed_spef_baseline": {
+      "wns_ps": -20.06,
+      "tns_ps": -20.64
+    },
+    "routed_spef_candidate": {
+      "wns_ps": -23.62,
+      "tns_ps": -27.77
+    },
+    "comparison_basis": "routed_spef_candidate minus routed_spef_baseline"
+  },
+  "fidelity_note": "Resize preview uses routed SPEF loaded from the supplied state and incremental legalization; no automatic timing repair is invoked.",
+  "delta_wns_ps": -3.5600000000000023,
+  "delta_tns_ps": -7.129999999999999
+}

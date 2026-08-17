@@ -1,0 +1,21 @@
+{
+  "case_id": "jpeg-local-derate-01",
+  "episode_id": "auto-frontier-01",
+  "created_at": "2026-08-14T14:27:25",
+  "reference_odb": "/mnt/d/OpenROAD/OpenROAD-flow-scripts/flow/results/asap7/jpeg/base/6_final.odb",
+  "reference_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "current_state_index": 0,
+  "states": [
+    {
+      "index": 0,
+      "path": "runs/episodes/auto-frontier-01/states/state_000.odb",
+      "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "origin": "immutable_reference_copy"
+    }
+  ],
+  "history": [],
+  "limits": {
+    "max_committed_actions": 12,
+    "automatic_timing_repair_allowed": false
+  }
+}

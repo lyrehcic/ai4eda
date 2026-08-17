@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "operation": "private_buffer_template_preflight",
+  "agent_visibility": "hidden",
+  "base_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "templates_discovered": 8,
+  "sta_evaluations_run": 0,
+  "disclosure": "No instance, net, load pin, location, factor or buffer cell is emitted."
+}

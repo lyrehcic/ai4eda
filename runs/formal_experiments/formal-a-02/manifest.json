@@ -1,0 +1,18 @@
+{
+  "episode_id": "formal-a-02",
+  "workspace_episode_id": "formal_formal-a-02",
+  "workspace_manifest": "runs/episodes/formal_formal-a-02/manifest.json",
+  "protocol_sha256": "b773f1852caf7a7c14ab9fa92228f430fed74cc52c38e99a431d63a334535c5b",
+  "contract_sha256": "a01aecd976f24a59a62c9dccd8879430c0ce2a80604be4c93138f2efe608f71e",
+  "action_space": "A",
+  "model": "deepseek-v4-flash",
+  "initial_state": {
+    "index": 0,
+    "path": "runs/episodes/formal_formal-a-02/states/state_000.odb",
+    "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+    "origin": "immutable_reference_copy"
+  },
+  "events": "runs/formal_experiments/formal-a-02/events.jsonl",
+  "development_history_excluded_from_action_mask": true,
+  "created_at": "2026-08-14T16:37:14.683483"
+}

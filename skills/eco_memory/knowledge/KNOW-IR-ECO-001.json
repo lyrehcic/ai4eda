@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "knowledge_id": "KNOW-IR-ECO-001",
+  "title": "IR-aware ECO sizing: neighborhood state and masked sequential actions",
+  "status": "reference_only",
+  "source": {
+    "title": "IR-Aware ECO Timing Optimization Using Reinforcement Learning",
+    "url": "https://arxiv.org/html/2402.07781v2",
+    "source_type": "paper",
+    "retrieved_at": "2026-08-14"
+  },
+  "claims": [
+    {
+      "claim": "Late-stage ECO optimization benefits from limiting perturbation and choosing library cell sizes sequentially with incremental timing feedback.",
+      "source_support": "The paper formulates post-PD IR-induced timing recovery as low-perturbation ECO gate sizing with sequential decisions and incremental timing updates.",
+      "local_translation": "Keep one atomic action per preview/commit; retain ODB snapshots and evaluate each action with current-state QoR.",
+      "required_local_test": "A state-bound preview plus physical legality check and non-regressing WNS/TNS validation before commit.",
+      "forbidden_inference": "Do not claim the project implements RL-LR-Sizer, IR-voltage features or its reward function."
+    },
+    {
+      "claim": "Choosing gates using local connectivity and electrical features is preferable to treating each instance as independent.",
+      "source_support": "The paper uses directed neighborhood features including slack, slew, load, instance type and IR voltage, with an action mask around critical-path neighborhoods.",
+      "local_translation": "Use ranked critical arcs, local driver/load net summaries, slew/cap/fanout and neighboring path effects to select a bounded diagnostic cone.",
+      "required_local_test": "Compare the chosen action against preview evidence; record whether local-cone features helped or misled the decision.",
+      "forbidden_inference": "Do not expose or infer the hidden derate instance list/factor from this card."
+    }
+  ],
+  "translation_policy": "A reference-only claim may create a provisional hypothesis or propose a permitted tool call. It may not create a verified skill, bypass an action mask, commit an ODB state, or override a negative preview.",
+  "provenance": {"created_by": "agent", "evidence_status": "external reference only"}
+}

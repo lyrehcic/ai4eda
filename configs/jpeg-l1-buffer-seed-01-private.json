@@ -1,0 +1,48 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "design": "jpeg_encoder",
+  "platform": "asap7",
+  "clock_period_ps": 680,
+  "actions": {
+    "allowed": ["resize_cell", "insert_buffer", "remove_buffer"],
+    "max_committed_actions": 10,
+    "max_preview_actions": 10,
+    "max_observation_calls": 25
+  },
+  "validation": {
+    "automatic_timing_repair_allowed": false,
+    "require_same_model_delta": true,
+    "require_explicit_placement_legality": true,
+    "require_exact_native_buffer_removal_count": true
+  },
+  "prohibited_openroad_operations": [
+    "repair_design",
+    "repair_timing",
+    "automatic_rebuffer",
+    "automatic_gate_sizing",
+    "automatic_gate_cloning",
+    "change_clock_period"
+  ],
+  "runtime": {
+    "seed_odb": "cases/jpeg-l1-buffer-seed-01/private/fault_seed.odb",
+    "sdc_container_path": "/workspace/orfs/flow/results/asap7/jpeg/base/6_final.sdc",
+    "spef_container_path": "/workspace/orfs/flow/results/asap7/jpeg/base/6_final.spef",
+    "rc_tcl_container_path": "/OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl",
+    "post_load_tcl_container_path": null
+  },
+  "agent_visibility": {
+    "may_see": [
+      "timing_reports",
+      "top_paths",
+      "local_connectivity",
+      "cell_and_net_electrical_metrics",
+      "legal_action_candidates",
+      "validation_results"
+    ],
+    "must_not_see": [
+      "fault_seed_construction_actions",
+      "reference_answer_actions",
+      "private_oracle_artifacts"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "operation": "run-lazy-frontier",
+  "episode_id": "auto-frontier-01",
+  "terminal_reason": "step_limit_reached",
+  "current_state": {
+    "index": 0,
+    "path": "runs/episodes/auto-frontier-01/states/state_000.odb",
+    "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+    "origin": "immutable_reference_copy"
+  },
+  "budgets": {
+    "observations_used": 11,
+    "observations_max": 20,
+    "previews_used": 4,
+    "previews_max": 12,
+    "commits_used": 0,
+    "commits_max": 12
+  },
+  "trajectory": {
+    "events": "runs/episodes/auto-frontier-01/trajectory/events.jsonl",
+    "frontier_runner_state": "runs/episodes/auto-frontier-01/trajectory/frontier_runner_state.json",
+    "frontier_report": "runs/episodes/auto-frontier-01/trajectory/frontier_report.md"
+  },
+  "contracts": {
+    "automatic_repair_invoked": false,
+    "reference_odb_modified": false,
+    "frontier_is_outcome_driven": true,
+    "rationale_is_structured_and_auditable": true
+  }
+}

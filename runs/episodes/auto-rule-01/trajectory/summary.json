@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "operation": "run",
+  "episode_id": "auto-rule-01",
+  "terminal_reason": "step_limit_reached",
+  "current_state": {
+    "index": 1,
+    "path": "runs/episodes/auto-rule-01/states/state_001.odb",
+    "sha256": "80eade24e1c7427e93d1d2b0ee4781c4ece25d06a2f6d4049c7a4ebd83af078e",
+    "origin": "accepted_resize_commit",
+    "parent_state_index": 0
+  },
+  "budgets": {
+    "observations_used": 20,
+    "observations_max": 20,
+    "previews_used": 4,
+    "previews_max": 12,
+    "commits_used": 1,
+    "commits_max": 12
+  },
+  "trajectory": {
+    "events": "runs/episodes/auto-rule-01/trajectory/events.jsonl",
+    "runner_state": "runs/episodes/auto-rule-01/trajectory/runner_state.json",
+    "report": "runs/episodes/auto-rule-01/trajectory/report.md"
+  },
+  "contracts": {
+    "only_allowed_actions": [
+      "resize_cell",
+      "insert_buffer",
+      "undo_last_action"
+    ],
+    "automatic_repair_invoked": false,
+    "reference_odb_modified": false,
+    "rationale_is_structured_and_auditable": true
+  }
+}

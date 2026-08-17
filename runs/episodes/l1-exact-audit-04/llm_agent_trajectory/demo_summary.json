@@ -1,0 +1,141 @@
+{
+  "status": "ok",
+  "operation": "run_l1_demo",
+  "episode_id": "l1-exact-audit-04",
+  "started_at": "2026-08-16T22:28:21",
+  "agent": {
+    "command": "python -m agents.deepseek_agent_episode",
+    "returncode": 0,
+    "result": {
+      "status": "ok",
+      "operation": "deepseek_multi_round_episode",
+      "episode_id": "l1-exact-audit-04",
+      "model": "deepseek-v4-flash",
+      "terminal_reason": "no_legal_tool_remaining",
+      "current_state": {
+        "index": 2,
+        "path": "runs/episodes/l1-exact-audit-04/states/state_002.odb",
+        "sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+        "origin": "accepted_remove_buffer_commit",
+        "parent_state_index": 1
+      },
+      "budget": {
+        "observations_used": 18,
+        "observations_max": 25,
+        "previews_used": 6,
+        "previews_max": 10,
+        "commits_used": 2,
+        "commits_max": 10
+      },
+      "trajectory": {
+        "events": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/events.jsonl",
+        "runner_state": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/runner_state.json"
+      },
+      "learning": {
+        "status": "ok",
+        "operation": "learn_from_episode",
+        "episode_id": "l1-exact-audit-04",
+        "writeback": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/learning_writeback.json",
+        "result": {
+          "status": "verified_skill_written",
+          "episode_id": "l1-exact-audit-04",
+          "skill_id": "ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001",
+          "skill_card": "skills/eco_memory/cards/ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001.json",
+          "experience": "skills/eco_memory/experiences/l1-exact-audit-04.json",
+          "evidence_id": "EV-20260816223638",
+          "accepted_commit_count": 2,
+          "redaction_guard": "No instance, net, pin, placement, fault-construction detail, or oracle answer is persisted."
+        }
+      },
+      "contracts": {
+        "only_masked_tools": true,
+        "reference_odb_modified": false,
+        "automatic_repair_invoked": false,
+        "hidden_derate_exposed_to_agent": false
+      }
+    }
+  },
+  "measurements": {
+    "clean_reference": {
+      "status": "ok",
+      "operation": "measure_exact_setup_slack",
+      "label": "clean_reference",
+      "case_id": "jpeg-l1-buffer-seed-01",
+      "state": {
+        "path": "/mnt/d/OpenROAD/OpenROAD-flow-scripts/flow/results/asap7/jpeg/base/6_final.odb",
+        "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf"
+      },
+      "exact_worst_setup_slack_ps": 6.632,
+      "parse_error": null,
+      "measurement_contract": {
+        "sta_setup": "active case SDC + SPEF + RC",
+        "primary_report": "report_checks -path_delay max -path_group reg2reg -endpoint_path_count 1 -format json -digits 6",
+        "report_wns_used_as_primary": false,
+        "automatic_repair_invoked": false,
+        "state_odb_modified": false
+      },
+      "worst_path_report": "runs/exact-setup-slack-20260816-223638/worst_setup_path.json",
+      "raw_log": "runs/exact-setup-slack-20260816-223638/raw_openroad.log",
+      "process_returncode": 0
+    },
+    "l1_fault_seed": {
+      "status": "ok",
+      "operation": "measure_exact_setup_slack",
+      "label": "l1_fault_seed",
+      "case_id": "jpeg-l1-buffer-seed-01",
+      "state": {
+        "path": "/mnt/d/OpenROAD/llm-eco-agent/cases/jpeg-l1-buffer-seed-01/private/fault_seed.odb",
+        "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd"
+      },
+      "exact_worst_setup_slack_ps": -20.06,
+      "parse_error": null,
+      "measurement_contract": {
+        "sta_setup": "active case SDC + SPEF + RC",
+        "primary_report": "report_checks -path_delay max -path_group reg2reg -endpoint_path_count 1 -format json -digits 6",
+        "report_wns_used_as_primary": false,
+        "automatic_repair_invoked": false,
+        "state_odb_modified": false
+      },
+      "worst_path_report": "runs/exact-setup-slack-20260816-223655/worst_setup_path.json",
+      "raw_log": "runs/exact-setup-slack-20260816-223655/raw_openroad.log",
+      "process_returncode": 0
+    },
+    "repaired_final_state": {
+      "status": "ok",
+      "operation": "measure_exact_setup_slack",
+      "label": "l1-exact-audit-04_final_state",
+      "case_id": "jpeg-l1-buffer-seed-01",
+      "state": {
+        "path": "/mnt/d/OpenROAD/llm-eco-agent/runs/episodes/l1-exact-audit-04/states/state_002.odb",
+        "sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d"
+      },
+      "exact_worst_setup_slack_ps": 6.632,
+      "parse_error": null,
+      "measurement_contract": {
+        "sta_setup": "active case SDC + SPEF + RC",
+        "primary_report": "report_checks -path_delay max -path_group reg2reg -endpoint_path_count 1 -format json -digits 6",
+        "report_wns_used_as_primary": false,
+        "automatic_repair_invoked": false,
+        "state_odb_modified": false
+      },
+      "worst_path_report": "runs/exact-setup-slack-20260816-223710/worst_setup_path.json",
+      "raw_log": "runs/exact-setup-slack-20260816-223710/raw_openroad.log",
+      "process_returncode": 0
+    }
+  },
+  "learning": {
+    "status": "ok",
+    "operation": "learn_from_episode",
+    "episode_id": "l1-exact-audit-04",
+    "idempotent": true,
+    "writeback": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/learning_writeback.json",
+    "process_returncode": 0
+  },
+  "artifacts": {
+    "manifest": "runs/episodes/l1-exact-audit-04/manifest.json",
+    "events": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/events.jsonl",
+    "console": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/demo_console.json",
+    "summary": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/demo_summary.json"
+  },
+  "interpretation": "Exact worst setup slack is read from structured report_checks JSON. A missing repaired state means an incomplete controller run, not a timing result."
+}

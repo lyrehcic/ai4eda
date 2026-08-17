@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "observe_system",
+    "hypothesis": "Post-route timing violations have a definable system-level cluster (e.g., shared path or common driver) that will be visible via observe_system and will guide which local cone to inspect next.",
+    "evidence": [
+      "Current state is an immutable fault-seed copy at index 0 of an exact-audit episode.",
+      "No cones, catalogs, or positive previews have been observed yet (visible_evidence is empty).",
+      "Tool mask offers observe_system and measure_ppa; stop is not allowed.",
+      "Verified skill ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001 suggests downstream buffer removal may be relevant after visibility."
+    ],
+    "expected_information_gain": "Obtaining WNS/TNS and visible critical paths will establish whether timing is the primary issue, identify clustered paths, and determine if a focused local-cone observation or a system-level hypothesis is warranted.",
+    "why_not_other_options": "measure_ppa would give area/power numbers but is less informative for a first action when timing-cluster information is entirely absent; observe_system directly provides the timing and cluster hypothesis, enabling a better next step.",
+    "confidence": 0.9
+  },
+  "usage": {
+    "prompt_tokens": 889,
+    "completion_tokens": 265,
+    "total_tokens": 1154,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 633
+  },
+  "context": "runs/episodes/l1-exact-audit-03/llm_agent_trajectory/contexts/round-001.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-222146/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

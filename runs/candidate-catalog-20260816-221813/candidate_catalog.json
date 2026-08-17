@@ -1,0 +1,158 @@
+{
+  "run_id": "candidate-catalog-20260816-221813",
+  "status": "ok",
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-02/states/state_000.odb",
+    "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd"
+  },
+  "instance": {
+    "name": "u29720",
+    "master_full": "asap7sc7p5t_AO_RVT_FF_nldm_211120/AO22x2_ASAP7_75t_R",
+    "master": "AO22x2_ASAP7_75t_R"
+  },
+  "equivalent_cells": [
+    {
+      "master": "AO22x1_ASAP7_75t_R",
+      "area_um2": 0.131,
+      "area_ratio": 0.9,
+      "leakage_w": 3.59e-11,
+      "leakage_ratio": 0.58,
+      "vt_type": "R"
+    },
+    {
+      "master": "AO22x2_ASAP7_75t_R",
+      "area_um2": 0.146,
+      "area_ratio": 1.0,
+      "leakage_w": 6.16e-11,
+      "leakage_ratio": 1.0,
+      "vt_type": "R"
+    }
+  ],
+  "filtered_buffers": [
+    {
+      "master": "BUFx12_ASAP7_75t_R",
+      "drive_resistance": 610.6,
+      "drive_resistance_times_cin": 8.2e-13,
+      "leakage_w": 2.3e-10,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx24_ASAP7_75t_R",
+      "drive_resistance": 444.1,
+      "drive_resistance_times_cin": 1.2e-12,
+      "leakage_w": 4.6e-10,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx8_ASAP7_75t_R",
+      "drive_resistance": 841.6,
+      "drive_resistance_times_cin": 7.9e-13,
+      "leakage_w": 1.5e-10,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx10_ASAP7_75t_R",
+      "drive_resistance": 698.0,
+      "drive_resistance_times_cin": 9.3e-13,
+      "leakage_w": 2e-10,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx5_ASAP7_75t_R",
+      "drive_resistance": 1264.3,
+      "drive_resistance_times_cin": 8.8e-13,
+      "leakage_w": 9.8e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx4_ASAP7_75t_R",
+      "drive_resistance": 1557.7,
+      "drive_resistance_times_cin": 9.1e-13,
+      "leakage_w": 7.6e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx3_ASAP7_75t_R",
+      "drive_resistance": 2042.7,
+      "drive_resistance_times_cin": 1.4e-12,
+      "leakage_w": 6.5e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "BUFx2_ASAP7_75t_R",
+      "drive_resistance": 3015.3,
+      "drive_resistance_times_cin": 1.7e-12,
+      "leakage_w": 4.3e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "HB2xp67_ASAP7_75t_R",
+      "drive_resistance": 8947.1,
+      "drive_resistance_times_cin": 4.6e-12,
+      "leakage_w": 1.4e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    },
+    {
+      "master": "HB3xp67_ASAP7_75t_R",
+      "drive_resistance": 8983.2,
+      "drive_resistance_times_cin": 5.9e-12,
+      "leakage_w": 1.4e-11,
+      "site_height": 270,
+      "footprint": "N/A",
+      "vt_type": "R"
+    }
+  ],
+  "legal_action_templates": {
+    "resize_cell": [
+      {
+        "type": "resize_cell",
+        "instance": "u29720",
+        "target_master": "AO22x1_ASAP7_75t_R"
+      }
+    ],
+    "insert_buffer": [],
+    "remove_buffer": []
+  },
+  "buffer_library_options": [
+    "BUFx12_ASAP7_75t_R",
+    "BUFx24_ASAP7_75t_R",
+    "BUFx8_ASAP7_75t_R",
+    "BUFx10_ASAP7_75t_R",
+    "BUFx5_ASAP7_75t_R",
+    "BUFx4_ASAP7_75t_R",
+    "BUFx3_ASAP7_75t_R",
+    "BUFx2_ASAP7_75t_R",
+    "HB2xp67_ASAP7_75t_R",
+    "HB3xp67_ASAP7_75t_R"
+  ],
+  "notes": [
+    "Equivalent resize candidates are derived from the master in the supplied current ODB, not a reference DEF.",
+    "Buffer masters are library options only; insert_buffer is withheld until a separate current-state placement-policy catalog provides an exact branch, load pins and location.",
+    "remove_buffer is offered only when the current inspected instance is a visible filtered library buffer; it remains subject to preview, legality and QoR gates.",
+    "No-op resize to the current master is excluded from legal_action_templates.resize_cell."
+  ],
+  "raw_log": "runs/candidate-catalog-20260816-221813/raw_openroad.log"
+}

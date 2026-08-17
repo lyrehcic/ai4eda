@@ -1,0 +1,83 @@
+{
+  "contract_id": "jpeg-asap7-eco-agent-v1",
+  "principle": "The model selects one declared tool call or stop. The controller validates all parameters against current state, candidate catalogs, budgets, state hashes and physical/QoR gates before executing any OpenROAD operation.",
+  "model_visibility": {
+    "may_receive": [
+      "current_state_sha256",
+      "public_budget_remaining",
+      "visible_global_sta_summary",
+      "visible_system_cluster_summary",
+      "visible_local_cone_summary",
+      "current_odb_candidate_catalog",
+      "prior_state_bound_preview_outcomes",
+      "verified_skill_cards",
+      "reference_only_knowledge_cards",
+      "PPA_measurements",
+      "tool_results_and_auditable_rationales"
+    ],
+    "must_never_receive": [
+      "hidden_derate_instance_list",
+      "hidden_derate_factor",
+      "reference_answer_actions",
+      "DEEPSEEK_API_KEY",
+      "raw_unbounded_OpenROAD_shell_access"
+    ]
+  },
+  "tools": {
+    "observe_system": {
+      "read_only": true,
+      "params": {},
+      "returns": ["WNS/TNS", "top_reg2reg_paths", "ranked_visible_cell_arcs", "shared_endpoint_clusters", "contiguous_high_delay_segments", "system_boundary"]
+    },
+    "inspect_target": {
+      "read_only": true,
+      "params": {"instance": "must be an instance already visible in the current system-cluster evidence"},
+      "returns": ["local_cell_net_delay", "upstream_downstream", "shared_loads", "slew_cap_fanout", "current_master", "equivalent_cells", "filtered_buffers", "legal_action_templates"]
+    },
+    "preview_action": {
+      "side_effect": "temporary_session_only",
+      "params": {"action": "must exactly match a current action-mask item; action families may be resize_cell, insert_buffer or remove_buffer"},
+      "returns": ["physical_legality", "same_model_QoR_delta", "artifact"]
+    },
+    "preview_resize_sequence": {
+      "side_effect": "temporary_session_only",
+      "params": {"actions": "exactly two distinct current resize action-mask items, ordered by visible topology"},
+      "returns": ["stepwise_QoR", "final_QoR", "incremental_second_step_effect", "physical_legality"]
+    },
+    "commit_action": {
+      "side_effect": "episode_snapshot_only",
+      "params": {"preview_artifact": "must be legal, positive, current-state-bound and budget-compliant; the controller replays only its declared atomic action"},
+      "returns": ["new_state_snapshot", "post_commit_STA", "accept_or_reject"]
+    },
+    "measure_ppa": {
+      "read_only": true,
+      "params": {},
+      "returns": ["WNS", "TNS", "area", "utilization", "vectorless_power_if_available"]
+    },
+    "stop": {
+      "read_only": true,
+      "params": {"reason": "evidence-based boundary statement"},
+      "returns": ["terminal_rationale"]
+    }
+  },
+  "prohibited": [
+    "repair_design",
+    "repair_timing",
+    "automatic_rebuffer",
+    "automatic_gate_sizing",
+    "automatic_gate_cloning",
+    "change_clock_period",
+    "arbitrary_Tcl",
+    "arbitrary_shell_command",
+    "modifying_reference_base"
+  ],
+  "model_response_schema": {
+    "tool": "one declared tool name or stop",
+    "params": "object matching the selected tool contract",
+    "hypothesis": "short testable system/local mechanism statement",
+    "evidence": "list of cited facts from current context",
+    "expected_information_gain": "what result would change the next decision",
+    "why_not_other_options": "short comparative rationale",
+    "confidence": "number in [0,1]"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "case_config": "configs/jpeg-l1-buffer-seed-01-private.json",
+  "episode_id": "l1-exact-audit-04",
+  "created_at": "2026-08-16T22:28:22",
+  "reference_odb": "/mnt/d/OpenROAD/llm-eco-agent/cases/jpeg-l1-buffer-seed-01/private/fault_seed.odb",
+  "reference_odb_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+  "current_state_index": 2,
+  "states": [
+    {
+      "index": 0,
+      "path": "runs/episodes/l1-exact-audit-04/states/state_000.odb",
+      "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "origin": "immutable_fault_seed_copy"
+    },
+    {
+      "index": 1,
+      "path": "runs/episodes/l1-exact-audit-04/states/state_001.odb",
+      "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "origin": "accepted_remove_buffer_commit",
+      "parent_state_index": 0
+    },
+    {
+      "index": 2,
+      "path": "runs/episodes/l1-exact-audit-04/states/state_002.odb",
+      "sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "origin": "accepted_remove_buffer_commit",
+      "parent_state_index": 1
+    }
+  ],
+  "history": [
+    {
+      "type": "commit",
+      "timestamp": "2026-08-16T22:31:19",
+      "preview": "runs/preview-action-20260816-222940/preview.json",
+      "preview_state": {
+        "path": "runs/episodes/l1-exact-audit-04/states/state_000.odb",
+        "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd"
+      },
+      "action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_120958"
+      },
+      "executed_action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_120958"
+      },
+      "from_state": 0,
+      "to_state": 1,
+      "qor": {
+        "standard_wns_ps": -6.741,
+        "standard_wns_delta_ps": 13.318999999999999,
+        "baseline_standard_wns_ps": -20.06,
+        "measurement_basis": "exact worst setup-path slack from canonical report_checks JSON",
+        "gate_diagnostic": {
+          "baseline_wns_ps": -48.94,
+          "baseline_tns_ps": -93.79,
+          "candidate_wns_ps": -18.17,
+          "candidate_tns_ps": -18.17,
+          "delta_wns_ps": 30.769999999999996,
+          "delta_tns_ps": 75.62
+        },
+        "gate_diagnostic_basis": "temporary placement-estimate gate; not exact worst-path STA WNS"
+      }
+    },
+    {
+      "type": "commit",
+      "timestamp": "2026-08-16T22:34:13",
+      "preview": "runs/preview-action-20260816-223259/preview.json",
+      "preview_state": {
+        "path": "runs/episodes/l1-exact-audit-04/states/state_001.odb",
+        "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df"
+      },
+      "action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_220959"
+      },
+      "executed_action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_220959"
+      },
+      "from_state": 1,
+      "to_state": 2,
+      "qor": {
+        "standard_wns_ps": 6.632,
+        "standard_wns_delta_ps": 13.373,
+        "baseline_standard_wns_ps": -6.741,
+        "measurement_basis": "exact worst setup-path slack from canonical report_checks JSON",
+        "gate_diagnostic": {
+          "baseline_wns_ps": -18.17,
+          "baseline_tns_ps": -18.17,
+          "candidate_wns_ps": 0.0,
+          "candidate_tns_ps": 0.0,
+          "delta_wns_ps": 18.17,
+          "delta_tns_ps": 18.17
+        },
+        "gate_diagnostic_basis": "temporary placement-estimate gate; not exact worst-path STA WNS"
+      }
+    }
+  ],
+  "limits": {
+    "max_committed_actions": 10,
+    "automatic_timing_repair_allowed": false
+  }
+}

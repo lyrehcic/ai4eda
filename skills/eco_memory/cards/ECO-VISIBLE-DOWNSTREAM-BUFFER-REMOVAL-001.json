@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "skill_id": "ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001",
+  "title": "Preview visible downstream filtered buffers as candidate removals before resizing",
+  "status": "verified",
+  "scope": {
+    "case_id": "jpeg-l1-buffer-seed-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7",
+    "state_features": {
+      "analysis_stage": "post_route",
+      "evidence_visibility": "current-state timing cone and filtered buffer catalog"
+    }
+  },
+  "trigger_features": {
+    "immediate_downstream_cell": "current-state filtered buffer",
+    "timing_path_membership": "visible local max path",
+    "candidate_action": "remove_buffer"
+  },
+  "hypotheses": [
+    "A visible downstream buffer can be a state-bound removal candidate when its master is in the current filtered buffer catalog.",
+    "Only a current-state preview may determine whether removal helps timing."
+  ],
+  "recommended_tool_calls": [
+    "inspect_local_cone_dynamic.py --instance <visible_path_cell> --state <current_state>",
+    "inspect_candidates_dynamic.py --instance <same_cell> --state <current_state>",
+    "preview_action.py --state <current_state> --action <remove_buffer_json>"
+  ],
+  "recommended_action_policy": [
+    "Derive removal candidates only from visible current-state cone evidence.",
+    "Require one native removal, legal placement, positive \u0394WNS and non-regressing \u0394TNS before commit."
+  ],
+  "forbidden_overgeneralizations": [
+    "Do not assume any named buffer was oracle-inserted or harmful.",
+    "Do not save instance names, nets, pins, locations, or seed construction data in this card.",
+    "Do not commit without a same-state preview."
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-20260816194804",
+      "source_type": "accepted_episode_commit",
+      "artifact": "skills/eco_memory/experiences/l1-smoke-02.json",
+      "state_sha256": null,
+      "outcome": {
+        "action_family": "remove_buffer",
+        "accepted_commit_count": 2,
+        "exact_native_single_removal": true,
+        "reflection": "Visible downstream filtered-buffer candidates were individually previewed and committed only after legal, positive same-state evidence."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816202641",
+      "source_type": "accepted_episode_commit",
+      "artifact": "skills/eco_memory/experiences/l1-smoke-04.json",
+      "state_sha256": null,
+      "outcome": {
+        "action_family": "remove_buffer",
+        "accepted_commit_count": 2,
+        "exact_native_single_removal": true,
+        "reflection": "Visible downstream filtered-buffer candidates were individually previewed and committed only after legal, positive same-state evidence."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816204243",
+      "source_type": "accepted_episode_commit",
+      "artifact": "skills/eco_memory/experiences/l1-smoke-05.json",
+      "state_sha256": null,
+      "outcome": {
+        "action_family": "remove_buffer",
+        "accepted_commit_count": 2,
+        "exact_native_single_removal": true,
+        "reflection": "Visible downstream filtered-buffer candidates were individually previewed and committed only after legal, positive same-state evidence."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816205452",
+      "source_type": "accepted_episode_commit",
+      "artifact": "skills/eco_memory/experiences/l1-smoke-07.json",
+      "state_sha256": null,
+      "outcome": {
+        "action_family": "remove_buffer",
+        "accepted_commit_count": 2,
+        "exact_native_single_removal": true,
+        "reflection": "Visible downstream filtered-buffer candidates were individually previewed and committed only after legal, positive same-state evidence."
+      },
+      "claim_relation": "supports"
+    },
+    {
+      "evidence_id": "EV-20260816223638",
+      "source_type": "accepted_episode_commit",
+      "artifact": "skills/eco_memory/experiences/l1-exact-audit-04.json",
+      "state_sha256": null,
+      "outcome": {
+        "action_family": "remove_buffer",
+        "accepted_commit_count": 2,
+        "exact_native_single_removal": true,
+        "reflection": "Visible downstream filtered-buffer candidates were individually previewed and committed only after legal, positive same-state evidence."
+      },
+      "claim_relation": "supports"
+    }
+  ],
+  "counterexamples": [],
+  "confidence": 0.9,
+  "version": 5,
+  "provenance": {
+    "created_by": "episode_writeback",
+    "update_policy": "Only accepted commits with exact native single-buffer removal may add evidence."
+  },
+  "update_history": [
+    {
+      "timestamp": "2026-08-16T19:48:04",
+      "operation": "episode_success_writeback",
+      "evidence_id": "EV-20260816194804",
+      "confidence_before": 0.7,
+      "confidence_after": 0.74,
+      "guard": "Stored only action family, current-state visibility condition and accepted single-removal evidence; no hidden answer identity."
+    },
+    {
+      "timestamp": "2026-08-16T20:26:41",
+      "operation": "episode_success_writeback",
+      "evidence_id": "EV-20260816202641",
+      "confidence_before": 0.74,
+      "confidence_after": 0.78,
+      "guard": "Stored only action family, current-state visibility condition and accepted single-removal evidence; no hidden answer identity."
+    },
+    {
+      "timestamp": "2026-08-16T20:42:43",
+      "operation": "episode_success_writeback",
+      "evidence_id": "EV-20260816204243",
+      "confidence_before": 0.78,
+      "confidence_after": 0.82,
+      "guard": "Stored only action family, current-state visibility condition and accepted single-removal evidence; no hidden answer identity."
+    },
+    {
+      "timestamp": "2026-08-16T20:54:52",
+      "operation": "episode_success_writeback",
+      "evidence_id": "EV-20260816205452",
+      "confidence_before": 0.82,
+      "confidence_after": 0.86,
+      "guard": "Stored only action family, current-state visibility condition and accepted single-removal evidence; no hidden answer identity."
+    },
+    {
+      "timestamp": "2026-08-16T22:36:38",
+      "operation": "episode_success_writeback",
+      "evidence_id": "EV-20260816223638",
+      "confidence_before": 0.86,
+      "confidence_after": 0.9,
+      "guard": "Stored only action family, current-state visibility condition and accepted single-removal evidence; no hidden answer identity."
+    }
+  ]
+}

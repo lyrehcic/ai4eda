@@ -1,0 +1,46 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "run_id": "preview-action-20260816-223259",
+  "status": "ok",
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-04/states/state_001.odb",
+    "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df"
+  },
+  "action_source": "runs/episodes/l1-exact-audit-04/agent_actions/action-20260816-223259.json",
+  "action": {
+    "type": "remove_buffer",
+    "instance": "oracle_l1_buf_220959"
+  },
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "physical_checks": {
+    "fillers_removed_in_temporary_session": true,
+    "detailed_placement_max_displacement_um": 5,
+    "check_placement_legal": true,
+    "remove_buffer_target_resolved_exactly_once": true,
+    "native_remove_buffers_count": 1,
+    "exact_native_buffer_removal": true
+  },
+  "raw_log": "runs/preview-action-20260816-223259/raw_openroad.log",
+  "qor_models": {
+    "routed_spef_baseline": {
+      "wns_ps": -6.74,
+      "tns_ps": -6.74
+    },
+    "placement_estimate_baseline": {
+      "wns_ps": -18.17,
+      "tns_ps": -18.17
+    },
+    "placement_estimate_candidate": {
+      "wns_ps": 0.0,
+      "tns_ps": 0.0
+    },
+    "comparison_basis": "placement_estimate_candidate minus placement_estimate_baseline"
+  },
+  "fidelity_note": "Buffer insertion/removal changes net topology not fully represented by reference routed SPEF. Candidate QoR is preview-only and compares only placement-RC baseline/candidate; no automatic timing repair is invoked.",
+  "delta_wns_ps": 18.17,
+  "delta_tns_ps": 18.17
+}

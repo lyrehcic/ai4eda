@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "commit:runs/preview-action-20260816-222940/preview.json",
+    "hypothesis": "Removing the visible downstream buffer oracle_l1_buf_120958 from n26464 improves WNS/TNS without harming physical legality.",
+    "evidence": [
+      "Preview of removing oracle_l1_buf_120958 shows delta_wns_ps +30.77 and delta_tns_ps +75.62, with physical_legal true.",
+      "Same preview repeated twice with identical positive results.",
+      "Current WNS is -20.06 ps with TNS -20.64 ps, and the only failing endpoint is u28963/D.",
+      "The buffer is immediately downstream of u29720/Y on net n26464, and its removal is aligned with the verified skill ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001."
+    ],
+    "expected_information_gain": "Committing this positive preview should improve global WNS/TNS and validate the buffer removal as the correct first atomic ECO action; if the committed result still shows WNS, subsequent resizes of u29720/u29722 can be tested.",
+    "why_not_other_options": "Other actions (resize u29720/u29722, remove second buffer, sequence) have no preview evidence yet and carry more risk; measure_ppa gives information but does not improve timing; stop is not allowed.",
+    "confidence": 0.9
+  },
+  "usage": {
+    "prompt_tokens": 14684,
+    "completion_tokens": 313,
+    "total_tokens": 14997,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 14300
+  },
+  "context": "runs/episodes/l1-exact-audit-04/llm_agent_trajectory/contexts/round-006.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-223031/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "case_config": "configs/jpeg-l1-buffer-seed-01-private.json",
+  "episode_id": "l1-smoke-02",
+  "created_at": "2026-08-16T19:19:57",
+  "reference_odb": "/mnt/d/OpenROAD/llm-eco-agent/cases/jpeg-l1-buffer-seed-01/private/fault_seed.odb",
+  "reference_odb_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+  "current_state_index": 2,
+  "states": [
+    {
+      "index": 0,
+      "path": "runs/episodes/l1-smoke-02/states/state_000.odb",
+      "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "origin": "immutable_fault_seed_copy"
+    },
+    {
+      "index": 1,
+      "path": "runs/episodes/l1-smoke-02/states/state_001.odb",
+      "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "origin": "accepted_remove_buffer_commit",
+      "parent_state_index": 0
+    },
+    {
+      "index": 2,
+      "path": "runs/episodes/l1-smoke-02/states/state_002.odb",
+      "sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d",
+      "origin": "accepted_remove_buffer_commit",
+      "parent_state_index": 1
+    }
+  ],
+  "history": [
+    {
+      "type": "commit",
+      "timestamp": "2026-08-16T19:22:09",
+      "preview": "runs/preview-action-20260816-192119/preview.json",
+      "preview_state": {
+        "path": "runs/episodes/l1-smoke-02/states/state_000.odb",
+        "sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd"
+      },
+      "action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_120958"
+      },
+      "executed_action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_120958"
+      },
+      "from_state": 0,
+      "to_state": 1,
+      "qor": {
+        "baseline": {
+          "wns_ps": -48.94,
+          "tns_ps": -93.79
+        },
+        "candidate": {
+          "wns_ps": -18.17,
+          "tns_ps": -18.17
+        },
+        "comparison_basis": "placement_estimate_candidate minus placement_estimate_baseline",
+        "delta_wns_ps": 30.769999999999996,
+        "delta_tns_ps": 75.62
+      }
+    },
+    {
+      "type": "commit",
+      "timestamp": "2026-08-16T19:25:32",
+      "preview": "runs/preview-action-20260816-192354/preview.json",
+      "preview_state": {
+        "path": "runs/episodes/l1-smoke-02/states/state_001.odb",
+        "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df"
+      },
+      "action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_220959"
+      },
+      "executed_action": {
+        "type": "remove_buffer",
+        "instance": "oracle_l1_buf_220959"
+      },
+      "from_state": 1,
+      "to_state": 2,
+      "qor": {
+        "baseline": {
+          "wns_ps": -18.17,
+          "tns_ps": -18.17
+        },
+        "candidate": {
+          "wns_ps": 0.0,
+          "tns_ps": 0.0
+        },
+        "comparison_basis": "placement_estimate_candidate minus placement_estimate_baseline",
+        "delta_wns_ps": 18.17,
+        "delta_tns_ps": 18.17
+      }
+    }
+  ],
+  "limits": {
+    "max_committed_actions": 10,
+    "automatic_timing_repair_allowed": false
+  }
+}

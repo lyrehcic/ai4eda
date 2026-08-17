@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "inspect_target:u29720",
+    "hypothesis": "u29720 (AO22x2_ASAP7_75t_R), the path-start AO22 cell feeding the dominant u28963/D endpoint, has a local slew/load coupling and a candidate in current-ODB whose substitution would reduce the -20.06ps endpoint failure.",
+    "evidence": [
+      "The dominant failing topology is endpoint u28963/D, slack -20.06ps, with u29720 as the path-start (mean_path_position 0.0, cell_arc_delay 25.4ps).",
+      "u29720's output net n26464 feeds a chain of MAJx2 cells (u29722, u29729, u29730, u29731, u29732, u29733, u29736, u29737, u29738, u29739) in the dominant cluster.",
+      "Other cluster members are untried; the verified skill ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001 points first to previewing visible downstream filtered buffers before resizing.",
+      "Budget remains: 2/25 observations used, 0/10 previews used; no prior preview or commit has been tried on this same state."
+    ],
+    "expected_information_gain": "A positive local candidate for u29720 would justify a preview/commit of that replacement; a negative local candidate would discard the path-start hypothesis and shift the next observation to the downstream MAJx2 chain (e.g., u29722 or u29729).",
+    "why_not_other_options": "inspect_target:u29722 is downstream of u29720 and less likely to be the root cause given the same start-point evidence; measure_ppa is only an audit of current timing and would not reveal the local cell/net candidates needed to drive the next state-bound preview.",
+    "confidence": 0.5
+  },
+  "usage": {
+    "prompt_tokens": 6876,
+    "completion_tokens": 416,
+    "total_tokens": 7292,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 6620
+  },
+  "context": "runs/episodes/l1-exact-audit-03/llm_agent_trajectory/contexts/round-002.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-222220/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

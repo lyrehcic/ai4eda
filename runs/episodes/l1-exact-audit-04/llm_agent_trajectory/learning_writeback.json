@@ -1,0 +1,10 @@
+{
+  "status": "verified_skill_written",
+  "episode_id": "l1-exact-audit-04",
+  "skill_id": "ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001",
+  "skill_card": "skills/eco_memory/cards/ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001.json",
+  "experience": "skills/eco_memory/experiences/l1-exact-audit-04.json",
+  "evidence_id": "EV-20260816223638",
+  "accepted_commit_count": 2,
+  "redaction_guard": "No instance, net, pin, placement, fault-construction detail, or oracle answer is persisted."
+}

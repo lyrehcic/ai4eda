@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "skill_id": "ECO-CELL-ARC-001",
+  "title": "Large visible cell arc is a diagnostic priority, not an automatic upsizing decision",
+  "status": "verified",
+  "scope": {
+    "case_id": "jpeg-local-derate-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7",
+    "state_features": {
+      "clock_period_ps": 680,
+      "analysis_stage": "post_route",
+      "path_type": "reg2reg",
+      "candidate_arc_delay_ps_range": ">= 35",
+      "next_net_delay_ps_range": "approximately 2.6 to 2.7 for the observed u29729 cone"
+    }
+  },
+  "trigger_features": {
+    "global_observation": "A critical max path contains one or more combinational cell arcs ranked above nearby arcs by visible STA arrival difference.",
+    "local_cone": "Target cell arc is much larger than immediate next-net delay."
+  },
+  "hypotheses": [
+    "A large cell arc merits priority local-cone and current-library inspection.",
+    "A larger equivalent drive cell is only a hypothesis; it must be validated by an explicit preview."
+  ],
+  "recommended_tool_calls": [
+    "observe_dynamic.py --state <current_state>",
+    "inspect_local_cone_dynamic.py --instance <ranked_instance> --state <current_state>",
+    "inspect_candidates_dynamic.py --instance <ranked_instance> --state <current_state>",
+    "preview_action.py --state <same_state> --action <resize_action_json>"
+  ],
+  "recommended_action_policy": [
+    "Rank large visible cell arcs for diagnosis first.",
+    "Generate only functionally equivalent resize candidates returned by the current ODB/library query.",
+    "Commit only if a state-bound preview improves WNS and does not regress TNS."
+  ],
+  "forbidden_overgeneralizations": [
+    "Do not infer that the largest visible cell arc is the hidden root cause.",
+    "Do not infer that a larger drive-strength equivalent cell improves timing.",
+    "Do not apply a preview result from one state SHA-256 to a different state."
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-ARC-001",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-action-20260814-120219/preview.json",
+      "state_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "outcome": {
+        "action": "u29736 MAJx2_ASAP7_75t_R -> MAJx3_ASAP7_75t_R",
+        "pre_diagnosis_visible_cell_arc_delay_ps": 37.0,
+        "physical_legal": true,
+        "delta_wns_ps": -2.49,
+        "delta_tns_ps": -4.98
+      },
+      "claim_relation": "supports"
+    }
+  ],
+  "counterexamples": [
+    {
+      "evidence_id": "EV-ARC-002",
+      "source_type": "openroad_preview",
+      "artifact": "runs/preview-resize-20260814-104953/preview.json",
+      "state_sha256": null,
+      "outcome": {
+        "action": "u29729 MAJx2_ASAP7_75t_R -> MAJx3_ASAP7_75t_R",
+        "delta_wns_ps": -1.17,
+        "delta_tns_ps": -2.34
+      },
+      "claim_relation": "contradicts"
+    }
+  ],
+  "confidence": 0.72,
+  "version": 1,
+  "provenance": {
+    "created_by": "mixed",
+    "created_at": "2026-08-14",
+    "update_policy": "Only a successfully parsed OpenROAD preview/commit artifact may be attached as experimental evidence."
+  }
+}

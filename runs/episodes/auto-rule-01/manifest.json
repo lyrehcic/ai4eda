@@ -1,0 +1,57 @@
+{
+  "case_id": "jpeg-local-derate-01",
+  "episode_id": "auto-rule-01",
+  "created_at": "2026-08-14T14:09:54",
+  "reference_odb": "/mnt/d/OpenROAD/OpenROAD-flow-scripts/flow/results/asap7/jpeg/base/6_final.odb",
+  "reference_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "current_state_index": 1,
+  "states": [
+    {
+      "index": 0,
+      "path": "runs/episodes/auto-rule-01/states/state_000.odb",
+      "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+      "origin": "immutable_reference_copy"
+    },
+    {
+      "index": 1,
+      "path": "runs/episodes/auto-rule-01/states/state_001.odb",
+      "sha256": "80eade24e1c7427e93d1d2b0ee4781c4ece25d06a2f6d4049c7a4ebd83af078e",
+      "origin": "accepted_resize_commit",
+      "parent_state_index": 0
+    }
+  ],
+  "history": [
+    {
+      "type": "commit",
+      "timestamp": "2026-08-14T14:13:17",
+      "preview": "runs/preview-action-20260814-141243/preview.json",
+      "preview_state": {
+        "path": "runs/episodes/auto-rule-01/states/state_000.odb",
+        "sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf"
+      },
+      "action": {
+        "type": "resize_cell",
+        "instance": "u29738",
+        "target_master": "MAJx3_ASAP7_75t_R"
+      },
+      "from_state": 0,
+      "to_state": 1,
+      "qor": {
+        "baseline": {
+          "wns_ps": -22.35,
+          "tns_ps": -25.22
+        },
+        "candidate": {
+          "wns_ps": -22.26,
+          "tns_ps": -25.04
+        },
+        "delta_wns_ps": 0.08999999999999986,
+        "delta_tns_ps": 0.17999999999999972
+      }
+    }
+  ],
+  "limits": {
+    "max_committed_actions": 12,
+    "automatic_timing_repair_allowed": false
+  }
+}

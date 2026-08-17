@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-backed ECO Skill Card",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill_id",
+    "status",
+    "scope",
+    "trigger_features",
+    "hypotheses",
+    "recommended_tool_calls",
+    "forbidden_overgeneralizations",
+    "evidence",
+    "counterexamples",
+    "confidence",
+    "version",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "skill_id": {"type": "string", "pattern": "^ECO-[A-Z0-9-]+$"},
+    "title": {"type": "string"},
+    "status": {"enum": ["verified", "provisional", "retired"]},
+    "scope": {
+      "type": "object",
+      "required": ["case_id", "design", "platform", "state_features"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "design": {"type": "string"},
+        "platform": {"type": "string"},
+        "state_features": {"type": "object"}
+      }
+    },
+    "trigger_features": {"type": "object"},
+    "hypotheses": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "recommended_tool_calls": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "recommended_action_policy": {"type": "array", "items": {"type": "string"}},
+    "forbidden_overgeneralizations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "counterexamples": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "provenance": {
+      "type": "object",
+      "required": ["created_by", "created_at", "update_policy"],
+      "properties": {
+        "created_by": {"enum": ["human", "agent", "mixed"]},
+        "created_at": {"type": "string"},
+        "update_policy": {"const": "Only a successfully parsed OpenROAD preview/commit artifact may be attached as experimental evidence."}
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "source_type", "artifact", "state_sha256", "outcome", "claim_relation"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "source_type": {"enum": ["openroad_preview", "openroad_commit", "literature", "tool_documentation"]},
+        "artifact": {"type": "string"},
+        "state_sha256": {"type": ["string", "null"]},
+        "outcome": {"type": "object"},
+        "claim_relation": {"enum": ["supports", "contradicts", "context_only"]}
+      }
+    }
+  }
+}

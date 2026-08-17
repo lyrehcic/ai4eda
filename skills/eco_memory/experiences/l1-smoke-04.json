@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "experience_id": "EP-l1-smoke-04",
+  "source_episode": "l1-smoke-04",
+  "case_scope": {
+    "case_id": "jpeg-l1-buffer-seed-01",
+    "design": "jpeg_encoder",
+    "platform": "asap7"
+  },
+  "action_family": "remove_buffer",
+  "accepted_commit_count": 2,
+  "evidence": [
+    {
+      "round": 8,
+      "preview": "runs/preview-action-20260816-202004/preview.json",
+      "source_state_sha256": "1fccc1495a109ebf8096d3eda004b65cbf2b6a88be288a5db68513a5a9e284dd",
+      "delta_wns_ps": 30.769999999999996,
+      "delta_tns_ps": 75.62,
+      "native_remove_buffers_count": 1
+    },
+    {
+      "round": 15,
+      "preview": "runs/preview-action-20260816-202345/preview.json",
+      "source_state_sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+      "delta_wns_ps": 18.17,
+      "delta_tns_ps": 18.17,
+      "native_remove_buffers_count": 1
+    }
+  ],
+  "redaction": "No instance, net, pin, placement, fault-construction detail, or oracle answer is persisted.",
+  "created_at": "2026-08-16T20:26:41"
+}

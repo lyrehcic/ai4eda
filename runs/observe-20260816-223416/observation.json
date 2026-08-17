@@ -1,0 +1,282 @@
+{
+  "case_id": "jpeg-l1-buffer-seed-01",
+  "run_id": "observe-20260816-223416",
+  "status": "ok",
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-04/states/state_002.odb",
+    "sha256": "ff4a4fe0a6550a0628f842ed3d0954a079225b067dbbada02b0904d9b7bb357d"
+  },
+  "qor": {
+    "wns_ps": 0.0,
+    "tns_ps": 0.0
+  },
+  "top_reg2reg_paths": [
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": 6.632,
+      "data_arrival_ps": 796.6,
+      "required_time_ps": 803.2
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": 6.632,
+      "data_arrival_ps": 796.6,
+      "required_time_ps": 803.2
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": 6.641,
+      "data_arrival_ps": 796.6,
+      "required_time_ps": 803.2
+    },
+    {
+      "startpoint": "u3445/QN",
+      "endpoint": "u33060/D",
+      "slack_ps": 7.272,
+      "data_arrival_ps": 795.9,
+      "required_time_ps": 803.2
+    },
+    {
+      "startpoint": "u3445/QN",
+      "endpoint": "u33060/D",
+      "slack_ps": 7.272,
+      "data_arrival_ps": 795.9,
+      "required_time_ps": 803.2
+    }
+  ],
+  "ranked_critical_cell_arcs": [
+    {
+      "instance": "place17800",
+      "cell": "BUFx3_ASAP7_75t_R",
+      "input_pin": "place17800/A",
+      "output_pin": "place17800/Y",
+      "input_net": "net17804",
+      "output_net": "net17800",
+      "cell_arc_delay_ps": 33.2,
+      "output_slew_ps": 24.89,
+      "output_load_capacitance_fF": 10.75,
+      "evidence_path_index": 3,
+      "evidence_path_slack_ps": 7.272
+    },
+    {
+      "instance": "u29736",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29736/C",
+      "output_pin": "u29736/Y",
+      "input_net": "n26479",
+      "output_net": "n26480",
+      "cell_arc_delay_ps": 29.6,
+      "output_slew_ps": 13.47,
+      "output_load_capacitance_fF": 3.163,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29739",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29739/C",
+      "output_pin": "u29739/Y",
+      "input_net": "n26482",
+      "output_net": "n26483",
+      "cell_arc_delay_ps": 29.3,
+      "output_slew_ps": 20.3,
+      "output_load_capacitance_fF": 5.176,
+      "evidence_path_index": 2,
+      "evidence_path_slack_ps": 6.641
+    },
+    {
+      "instance": "u29745",
+      "cell": "OA211x2_ASAP7_75t_R",
+      "input_pin": "u29745/B",
+      "output_pin": "u29745/Y",
+      "input_net": "n26485",
+      "output_net": "n26489",
+      "cell_arc_delay_ps": 29.2,
+      "output_slew_ps": 15.58,
+      "output_load_capacitance_fF": 3.14,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29729",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29729/C",
+      "output_pin": "u29729/Y",
+      "input_net": "n26472",
+      "output_net": "n26473",
+      "cell_arc_delay_ps": 28.6,
+      "output_slew_ps": 21.05,
+      "output_load_capacitance_fF": 5.516,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29738",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29738/C",
+      "output_pin": "u29738/Y",
+      "input_net": "n26481",
+      "output_net": "n26482",
+      "cell_arc_delay_ps": 28.5,
+      "output_slew_ps": 25.21,
+      "output_load_capacitance_fF": 7.062,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29732",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29732/C",
+      "output_pin": "u29732/Y",
+      "input_net": "n26475",
+      "output_net": "n26476",
+      "cell_arc_delay_ps": 28.4,
+      "output_slew_ps": 21.65,
+      "output_load_capacitance_fF": 5.656,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29750",
+      "cell": "AO222x2_ASAP7_75t_R",
+      "input_pin": "u29750/C2",
+      "output_pin": "u29750/Y",
+      "input_net": "n26493",
+      "output_net": "n25772",
+      "cell_arc_delay_ps": 27.9,
+      "output_slew_ps": 9.451,
+      "output_load_capacitance_fF": 0.737,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29740",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "input_pin": "u29740/B",
+      "output_pin": "u29740/Y",
+      "input_net": "n26483",
+      "output_net": "n26484",
+      "cell_arc_delay_ps": 27.4,
+      "output_slew_ps": 30.22,
+      "output_load_capacitance_fF": 4.76,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u3446",
+      "cell": "INVx1_ASAP7_75t_R",
+      "input_pin": "u3446/A",
+      "output_pin": "u3446/Y",
+      "input_net": "fdct_zigzag.dct_mod.ddin[5]",
+      "output_net": "n2715",
+      "cell_arc_delay_ps": 27.4,
+      "output_slew_ps": 55.34,
+      "output_load_capacitance_fF": 9.512,
+      "evidence_path_index": 3,
+      "evidence_path_slack_ps": 7.272
+    },
+    {
+      "instance": "u29730",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29730/C",
+      "output_pin": "u29730/Y",
+      "input_net": "n26473",
+      "output_net": "n26474",
+      "cell_arc_delay_ps": 27.1,
+      "output_slew_ps": 15.23,
+      "output_load_capacitance_fF": 3.679,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u29731",
+      "cell": "MAJx2_ASAP7_75t_R",
+      "input_pin": "u29731/C",
+      "output_pin": "u29731/Y",
+      "input_net": "n26474",
+      "output_net": "n26475",
+      "cell_arc_delay_ps": 26.9,
+      "output_slew_ps": 20.54,
+      "output_load_capacitance_fF": 5.292,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u34174",
+      "cell": "OA211x2_ASAP7_75t_R",
+      "input_pin": "u34174/C",
+      "output_pin": "u34174/Y",
+      "input_net": "n30531",
+      "output_net": "n29484",
+      "cell_arc_delay_ps": 26.5,
+      "output_slew_ps": 9.319,
+      "output_load_capacitance_fF": 0.729,
+      "evidence_path_index": 3,
+      "evidence_path_slack_ps": 7.272
+    },
+    {
+      "instance": "u34143",
+      "cell": "XNOR2x2_ASAP7_75t_R",
+      "input_pin": "u34143/B",
+      "output_pin": "u34143/Y",
+      "input_net": "n30416",
+      "output_net": "n30502",
+      "cell_arc_delay_ps": 26.4,
+      "output_slew_ps": 9.448,
+      "output_load_capacitance_fF": 1.763,
+      "evidence_path_index": 3,
+      "evidence_path_slack_ps": 7.272
+    },
+    {
+      "instance": "u29748",
+      "cell": "AO32x1_ASAP7_75t_R",
+      "input_pin": "u29748/A3",
+      "output_pin": "u29748/Y",
+      "input_net": "n26489",
+      "output_net": "n26492",
+      "cell_arc_delay_ps": 25.9,
+      "output_slew_ps": 12.6,
+      "output_load_capacitance_fF": 1.173,
+      "evidence_path_index": 0,
+      "evidence_path_slack_ps": 6.632
+    },
+    {
+      "instance": "u34057",
+      "cell": "XOR2x2_ASAP7_75t_R",
+      "input_pin": "u34057/A",
+      "output_pin": "u34057/Y",
+      "input_net": "n30399",
+      "output_net": "n30416",
+      "cell_arc_delay_ps": 25.7,
+      "output_slew_ps": 10.74,
+      "output_load_capacitance_fF": 2.004,
+      "evidence_path_index": 3,
+      "evidence_path_slack_ps": 7.272
+    }
+  ],
+  "parse_error": null,
+  "diagnostic": {
+    "returncode": 0,
+    "stages_reached": {
+      "libraries": true,
+      "db": true,
+      "sdc": true,
+      "spef": true,
+      "rc": true,
+      "perturb": false,
+      "seed_state": true,
+      "observation": true,
+      "paths_begin": true,
+      "paths_end": true
+    }
+  },
+  "raw_log": "runs/observe-20260816-223416/raw_openroad.log"
+}

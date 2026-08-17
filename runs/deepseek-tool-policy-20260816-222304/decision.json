@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4-flash",
+  "decision": {
+    "tool_id": "preview:0",
+    "hypothesis": "Removing the visible current-state buffer oracle_l1_buf_120958 on net n26464 will reduce output load on u29720/Y and downstream wire delay, improving the critical path slack at endpoint u28963/D.",
+    "evidence": [
+      "Critical path slack is -20.06 ps with endpoint u28963/D; data arrival 823.3 ps vs required 803.2 ps.",
+      "u29720/Y drives net n26464, which has load pins oracle_l1_buf_120958/A and u30872/B; buffer is explicitly present and current-state.",
+      "Verified skill ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001 suggests previewing visible downstream buffer removal before resizing.",
+      "Negative preview of resize u29720 to AO22x1 worsened WNS by -3.56 ps and TNS by -7.13 ps, so resizing this target is counterproductive.",
+      "No positive previews yet; oracle_l1_buf_120958 is the only visible buffer in the path cone and removal is a legal mask action."
+    ],
+    "expected_information_gain": "A positive or negative slack delta will confirm whether the current-state buffer is a controllable contributor; if positive, supports commit; if negative, redirects effort to other visible candidates like inspect_target:u29722 or different actions.",
+    "why_not_other_options": "inspect_target:u29722 adds mechanism detail but does not test a change; measure_ppa only audits current metrics without changing state and is less informative for fixing the violation; no other action is available in the mask.",
+    "confidence": 0.72
+  },
+  "usage": {
+    "prompt_tokens": 10789,
+    "completion_tokens": 368,
+    "total_tokens": 11157,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 10405
+  },
+  "context": "runs/episodes/l1-exact-audit-03/llm_agent_trajectory/contexts/round-004.json",
+  "decision_artifact": "runs/deepseek-tool-policy-20260816-222304/decision.json",
+  "contract": {
+    "api_key_logged": false,
+    "openroad_invoked": false,
+    "selected_only_from_tool_mask": true
+  }
+}

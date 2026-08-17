@@ -1,0 +1,321 @@
+{
+  "run_id": "inspect-cone-20260816-223236",
+  "status": "ok",
+  "read_only_contract": {
+    "state_odb_modified": false,
+    "reference_odb_modified": false,
+    "automatic_repair_invoked": false
+  },
+  "state": {
+    "path": "runs/episodes/l1-exact-audit-04/states/state_001.odb",
+    "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df"
+  },
+  "target_instance": "u29722",
+  "instance": {
+    "name": "u29722",
+    "master_full": "asap7sc7p5t_SIMPLE_RVT_FF_nldm_250407/MAJx2_ASAP7_75t_R",
+    "master": "MAJx2_ASAP7_75t_R"
+  },
+  "connected_pins": [
+    {
+      "pin": "u29722/A",
+      "direction": "input",
+      "net": "n26457"
+    },
+    {
+      "pin": "u29722/B",
+      "direction": "input",
+      "net": "n26459"
+    },
+    {
+      "pin": "u29722/C",
+      "direction": "input",
+      "net": "n26465"
+    },
+    {
+      "pin": "u29722/Y",
+      "direction": "output",
+      "net": "n26466"
+    }
+  ],
+  "local_max_path_summaries": [
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.741,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/C",
+          "net": "n26465"
+        },
+        "output_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/Y",
+          "net": "n26466"
+        },
+        "input_arrival_ps": 223.3,
+        "output_arrival_ps": 248.8,
+        "input_slew_ps": 17.54,
+        "output_slew_ps": 13.41,
+        "output_load_capacitance_fF": 3.168,
+        "cell_arc_delay_ps": 25.5,
+        "immediate_upstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/Y",
+          "net": "n26465"
+        },
+        "immediate_downstream": {
+          "instance": "oracle_l1_buf_220959",
+          "cell": "BUFx2_ASAP7_75t_R",
+          "pin": "oracle_l1_buf_220959/A",
+          "net": "n26466"
+        },
+        "next_net_delay_ps": 0.0
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.741,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/C",
+          "net": "n26465"
+        },
+        "output_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/Y",
+          "net": "n26466"
+        },
+        "input_arrival_ps": 223.3,
+        "output_arrival_ps": 248.8,
+        "input_slew_ps": 17.54,
+        "output_slew_ps": 13.41,
+        "output_load_capacitance_fF": 3.168,
+        "cell_arc_delay_ps": 25.5,
+        "immediate_upstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/Y",
+          "net": "n26465"
+        },
+        "immediate_downstream": {
+          "instance": "oracle_l1_buf_220959",
+          "cell": "BUFx2_ASAP7_75t_R",
+          "pin": "oracle_l1_buf_220959/A",
+          "net": "n26466"
+        },
+        "next_net_delay_ps": 0.0
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -6.732,
+      "data_arrival_ps": 810.0,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/C",
+          "net": "n26465"
+        },
+        "output_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/Y",
+          "net": "n26466"
+        },
+        "input_arrival_ps": 223.3,
+        "output_arrival_ps": 248.8,
+        "input_slew_ps": 17.54,
+        "output_slew_ps": 13.41,
+        "output_load_capacitance_fF": 3.168,
+        "cell_arc_delay_ps": 25.5,
+        "immediate_upstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/Y",
+          "net": "n26465"
+        },
+        "immediate_downstream": {
+          "instance": "oracle_l1_buf_220959",
+          "cell": "BUFx2_ASAP7_75t_R",
+          "pin": "oracle_l1_buf_220959/A",
+          "net": "n26466"
+        },
+        "next_net_delay_ps": 0.0
+      }
+    },
+    {
+      "startpoint": "u29717/QN",
+      "endpoint": "u28963/D",
+      "slack_ps": -5.87,
+      "data_arrival_ps": 809.1,
+      "required_time_ps": 803.2,
+      "target_on_data_path": true,
+      "through_target": {
+        "input_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/C",
+          "net": "n26465"
+        },
+        "output_point": {
+          "instance": "u29722",
+          "cell": "MAJx2_ASAP7_75t_R",
+          "pin": "u29722/Y",
+          "net": "n26466"
+        },
+        "input_arrival_ps": 222.4,
+        "output_arrival_ps": 247.9,
+        "input_slew_ps": 17.54,
+        "output_slew_ps": 13.41,
+        "output_load_capacitance_fF": 3.168,
+        "cell_arc_delay_ps": 25.5,
+        "immediate_upstream": {
+          "instance": "u29721",
+          "cell": "OAI21x1_ASAP7_75t_R",
+          "pin": "u29721/Y",
+          "net": "n26465"
+        },
+        "immediate_downstream": {
+          "instance": "oracle_l1_buf_220959",
+          "cell": "BUFx2_ASAP7_75t_R",
+          "pin": "oracle_l1_buf_220959/A",
+          "net": "n26466"
+        },
+        "next_net_delay_ps": 0.0
+      }
+    }
+  ],
+  "connected_net_summaries": {
+    "n26457": {
+      "driver_count": 1,
+      "load_count": 2,
+      "wire_capacitance": "0.362",
+      "total_capacitance": "1.256-1.600",
+      "driver_pins": [
+        {
+          "pin": "u29713/Y",
+          "direction": "output",
+          "cell": "INVx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29722/A",
+          "direction": "input",
+          "cell": "MAJx2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30864/A2",
+          "direction": "input",
+          "cell": "AO222x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "n26459": {
+      "driver_count": 1,
+      "load_count": 3,
+      "wire_capacitance": "0.318",
+      "total_capacitance": "2.008-2.820",
+      "driver_pins": [
+        {
+          "pin": "u29715/Y",
+          "direction": "output",
+          "cell": "INVx1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29722/B",
+          "direction": "input",
+          "cell": "MAJx2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30864/C2",
+          "direction": "input",
+          "cell": "AO222x2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30866/A2",
+          "direction": "input",
+          "cell": "OA22x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "n26465": {
+      "driver_count": 1,
+      "load_count": 2,
+      "wire_capacitance": "0.116",
+      "total_capacitance": "1.811-2.189",
+      "driver_pins": [
+        {
+          "pin": "u29721/Y",
+          "direction": "output",
+          "cell": "OAI21x1_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "u29722/C",
+          "direction": "input",
+          "cell": "MAJx2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30863/A",
+          "direction": "input",
+          "cell": "XOR2x2_ASAP7_75t_R"
+        }
+      ]
+    },
+    "n26466": {
+      "driver_count": 1,
+      "load_count": 3,
+      "wire_capacitance": "0.750-0.755",
+      "total_capacitance": "2.548-3.191",
+      "driver_pins": [
+        {
+          "pin": "u29722/Y",
+          "direction": "output",
+          "cell": "MAJx2_ASAP7_75t_R"
+        }
+      ],
+      "load_pins": [
+        {
+          "pin": "oracle_l1_buf_220959/A",
+          "direction": "input",
+          "cell": "BUFx2_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30856/A1",
+          "direction": "input",
+          "cell": "OAI21x1_ASAP7_75t_R"
+        },
+        {
+          "pin": "u30857/A1",
+          "direction": "input",
+          "cell": "AO21x1_ASAP7_75t_R"
+        }
+      ]
+    }
+  },
+  "parse_error": null,
+  "raw_log": "runs/inspect-cone-20260816-223236/raw_openroad.log"
+}

@@ -1,0 +1,69 @@
+{
+  "task": "System-level JPEG/ASAP7 post-route ECO. Select one next declared operation or stop.",
+  "current_state": {
+    "index": 1,
+    "path": "runs/episodes/l1-smoke-07/states/state_001.odb",
+    "sha256": "b989044bb9a21048adaa02efffa416338b353aed20fa349504d62ac314d135df",
+    "origin": "accepted_remove_buffer_commit",
+    "parent_state_index": 0
+  },
+  "budget": {
+    "observations_used": 4,
+    "observations_max": 25,
+    "previews_used": 4,
+    "previews_max": 10,
+    "commits_used": 1,
+    "commits_max": 10
+  },
+  "visible_evidence": {
+    "cones": {},
+    "catalogs": {},
+    "positive_previews": []
+  },
+  "same_state_preview_history": [],
+  "verified_skills": [
+    {
+      "skill_id": "ECO-VISIBLE-DOWNSTREAM-BUFFER-REMOVAL-001",
+      "confidence": 0.82,
+      "version": 3,
+      "title": "Preview visible downstream filtered buffers as candidate removals before resizing"
+    }
+  ],
+  "reference_knowledge": [
+    {
+      "knowledge_id": "KNOW-HARNESS-OPENROAD-001",
+      "title": "Harnessed ECO exploration: compressed history, snapshots and explicit primitive actions",
+      "status": "reference_only"
+    },
+    {
+      "knowledge_id": "KNOW-IR-ECO-001",
+      "title": "IR-aware ECO sizing: neighborhood state and masked sequential actions",
+      "status": "reference_only"
+    }
+  ],
+  "reference_knowledge_guard": "Reference-only knowledge may propose a provisional hypothesis or permitted observation/preview. It cannot authorize a commit, bypass action masks, overwrite state, or override local OpenROAD evidence.",
+  "controller_phase": "system_observation",
+  "tool_mask": [
+    {
+      "id": "observe_system",
+      "tool": "observe_system",
+      "params": {},
+      "purpose": "Obtain current WNS/TNS, visible critical paths and a shared system-cluster hypothesis together."
+    },
+    {
+      "id": "measure_ppa",
+      "tool": "measure_ppa",
+      "params": {},
+      "purpose": "Measure current timing, area, utilization and vectorless power for audit."
+    }
+  ],
+  "stop_allowed": false,
+  "controller_constraints": {
+    "one_tool_call_per_round": true,
+    "reference_odb_immutable": true,
+    "automatic_repair_forbidden": true,
+    "sequence_preview_temporary_only": true,
+    "hidden_derate_unavailable": true,
+    "stop_requires_controller_authorization": true
+  }
+}

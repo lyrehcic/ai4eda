@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "operation": "private_buffer_atom_preflight",
+  "agent_visibility": "hidden",
+  "base_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "templates_discovered": 1,
+  "sta_evaluations_run": 1,
+  "legal_evaluations": 0,
+  "negative_base_evaluations": 0,
+  "positive_or_nonregressing_buffer_atoms": 0,
+  "execution_failure_modes": {
+    "tool_setup_not_reached": 0,
+    "derate_application_failed": 0,
+    "base_timing_not_completed": 0,
+    "filler_removal_failed": 0,
+    "preinsert_control_flow_failed": 0,
+    "insert_buffer_failed": 0,
+    "incremental_placement_or_legality_failed": 0,
+    "candidate_timing_not_reached": 0,
+    "unexpected_tool_exit": 0,
+    "ok": 1
+  },
+  "disclosure": "No instance, net, load pin, location, factor, buffer cell, action order or raw oracle artifact is emitted.",
+  "sanitised_first_failure": {
+    "category": null,
+    "stages_reached": null,
+    "error_excerpt": null,
+    "insert_log_tail": null,
+    "disclosure": "Object names, pins, paths and oracle-specific identifiers are redacted."
+  }
+}

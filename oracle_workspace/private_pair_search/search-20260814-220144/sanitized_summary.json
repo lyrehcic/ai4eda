@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "operation": "private_oracle_two_step_pair_search",
+  "agent_visibility": "hidden",
+  "base_odb_sha256": "68d0be28d4172711ee69e846ccb8e0c293ab58c7d52df0cb37fe6fe0260686bf",
+  "candidate_actions_found": 12,
+  "topology_pairs_formed": 1,
+  "pairs_examined": 1,
+  "base_preflight": {
+    "attempted": 1,
+    "negative": 1,
+    "nonnegative": 0,
+    "unparsed": 0,
+    "min_wns_ps": -6.08,
+    "max_wns_ps": -6.08
+  },
+  "pair_factor_scenarios_evaluated": 1,
+  "oracle_verified_two_step_case": false,
+  "summary": "No qualifying two-step resize case was found in the declared private seed/pair/factor search.",
+  "disclosure": "No target instance, candidate cell, derate factor, action order, raw logs or oracle artifacts are emitted.",
+  "sanitised_diagnostic": {
+    "returncode": 0,
+    "stages_reached": {
+      "LIBRARIES_READY": true,
+      "DB_LOADED": true,
+      "SDC_LOADED": true,
+      "SPEF_LOADED": true,
+      "DERATE_APPLIED": true
+    },
+    "sentinels_reached": {
+      "PLACEMENT|1": true,
+      "BASE_WNS": true,
+      "BASE_TNS": true
+    },
+    "timing_report_excerpts": {
+      "base_wns": "wns max -6.08",
+      "base_tns": "tns max -6.08"
+    },
+    "error_lines": [],
+    "disclosure": "Contains only tool lifecycle and timing-report text; private target/action/factor data is excluded."
+  }
+}
